@@ -114,7 +114,7 @@ body {
   width: min(100%, var(--hero-title-width));
   height: auto;
   transform: translate(var(--hero-title-x), var(--hero-title-y));
-  filter: drop-shadow(0 14px 44px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 14px 44px rgba(0, 0, 0, 0.2));
   user-select: none;
   -webkit-user-drag: none;
 }
