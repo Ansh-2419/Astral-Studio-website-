@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ASTRAL Studio — Addons</title>
   <meta name="description" content="ASTRAL Studio — Discover and download Bedrock addons built on DoriosCore. Dorios Expansion, Advance Chemistry, and more.">
-  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+  <link rel="icon" href="images/Icon.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
 
 <nav class="navbar">
   <a class="nav-logo" href="index.html">
-    <img src="images/logo.jpg" alt="ASTRAL Studio">
+    <img src="images/Icon.png" alt="ASTRAL Studio">
     <span class="nav-logo-text">ASTRAL</span>
   </a>
   <div class="nav-links">
@@ -38,17 +38,31 @@
 
 <div class="page-content">
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-bg"></div>
+  <!-- ── HERO ── -->
+  <section class="hero hero-video">
+    <video class="hero-video-el" id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture>
+      <source src="images/hero.webm" type="video/webm">
+    </video>
+    <div class="hero-video-overlay"></div>
+
     <div class="hero-content">
-      <span class="eyebrow eyebrow-indigo">
-        <svg width="8" height="8" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#5B6CF6"/></svg>
-        ASTRAL Studio · Bedrock Edition
-      </span>
-      <h1>Addons that<br><em>redefine Bedrock</em></h1>
-      <p>Handcrafted addons from Unknown Studio. Free, native Bedrock — no mods, no BS.</p>
+      <img
+        class="hero-title-img"
+        src="images/Title.webp"
+        alt="Addons that redefine Bedrock"
+        draggable="false">
     </div>
+
+    <button class="hero-video-toggle" id="heroVideoToggle" type="button"
+            aria-label="Pause background video" aria-pressed="false">
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16" rx="1"/>
+        <rect x="14" y="4" width="4" height="16" rx="1"/>
+      </svg>
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.3-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/>
+      </svg>
+    </button>
   </section>
 
   <!-- CF Sync status bar -->

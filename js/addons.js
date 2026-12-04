@@ -148,3 +148,35 @@ document.addEventListener('DOMContentLoaded', () => {
     renderStrip('rowStandalone', window.DATA.standalone, 'Standalone', 'tag-standalone');
     wireScrollBtns();
 });
+/* ── Hero background video toggle ── */
+(function () {
+  const video = document.getElementById('heroVideo');
+  const btn   = document.getElementById('heroVideoToggle');
+  if (!video || !btn) return;
+
+  const setPausedUI = (paused) => {
+    btn.classList.toggle('is-paused', paused);
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+  };
+
+  btn.addEventListener('click', () => {
+    if (video.paused) {
+      video.play().catch(() => {});   // ignore autoplay rejections
+      setPausedUI(false);
+    } else {
+      video.pause();
+      setPausedUI(true);
+    }
+  });
+
+  // Sync UI if the browser pauses the video on its own
+  video.addEventListener('pause', () => setPausedUI(true));
+  video.addEventListener('play',  () => setPausedUI(false));
+
+  // Respect reduced-motion preference
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.pause();
+    setPausedUI(true);
+  }
+})();
