@@ -89,10 +89,14 @@ body {
   background:
     linear-gradient(180deg,
       rgba(8, 9, 16, 0.30) 0%,
-      rgba(8, 9, 16, 0.55) 55%,
+      rgba(8, 9, 16, 0.55) 10%,
+      rgba(8, 9, 16, 0.55) 20%,
+      rgba(8, 9, 16, 0.55) 30%,
+      rgba(8, 9, 16, 0.55) 80%,      
+      rgba(8, 9, 16, 0.55) 90%,
       rgba(8, 9, 16, 0.94) 100%),
     radial-gradient(120% 90% at 50% 40%,
-      rgba(91, 108, 246, 0.18), transparent 62%);
+      rgba(91, 108, 246, 0.0), transparent 60%);
 }
 
 /* Content layer */
