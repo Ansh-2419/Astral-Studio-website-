@@ -1,0 +1,291 @@
+/* ================================
+   extension.css — Dorios Extension page
+   ================================ */
+
+/* ── Hero ── */
+.ext-hero {
+  position: relative; padding: 72px 40px 60px;
+  text-align: center; overflow: hidden;
+}
+
+/* Circuit dot-grid */
+.ext-hero-grid {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(91,108,246,0.18) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 75%);
+}
+
+/* Colour orbs */
+.ext-hero-orbs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ext-orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(60px); opacity: 0.3;
+}
+.ext-orb-1 {
+  width: 400px; height: 300px; left: -60px; top: -40px;
+  background: radial-gradient(circle, #5B6CF6, transparent 70%);
+  animation: orb-drift-1 12s ease-in-out infinite alternate;
+}
+.ext-orb-2 {
+  width: 350px; height: 280px; right: -40px; bottom: -20px;
+  background: radial-gradient(circle, #8B5CF6, transparent 70%);
+  animation: orb-drift-2 15s ease-in-out infinite alternate;
+}
+@keyframes orb-drift-1 { to { transform: translate(30px, 20px) scale(1.1); } }
+@keyframes orb-drift-2 { to { transform: translate(-20px, -15px) scale(0.9); } }
+
+/* Noise grain on hero */
+.ext-hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: var(--noise-url);
+  opacity: 0.04; pointer-events: none; mix-blend-mode: overlay;
+}
+
+.ext-hero-content { position: relative; z-index: 1; }
+.ext-hero-content h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700; line-height: 1.12; letter-spacing: -1px; margin-bottom: 14px;
+}
+.ext-hero-content h1 em {
+  font-style: normal;
+  background: var(--grad-indigo);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.ext-hero-content p {
+  font-size: 0.98rem; color: var(--text-secondary); max-width: 540px; margin: 0 auto;
+}
+
+/* ── Complete Card (animated gradient border) ── */
+.ext-complete-wrap {
+  padding: 0 40px 44px; max-width: 680px; margin: 0 auto;
+}
+
+.ext-complete-border {
+  position: relative; border-radius: 15px; padding: 2px;
+  background: linear-gradient(135deg, #5B6CF6, #8B5CF6, #06B6D4, #5B6CF6);
+  background-size: 300% 300%;
+  animation: grad-spin 5s linear infinite;
+}
+@keyframes grad-spin {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glow behind the card */
+.ext-complete-border::before {
+  content: '';
+  position: absolute; inset: -4px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #5B6CF6, #8B5CF6, #06B6D4);
+  background-size: 300% 300%;
+  animation: grad-spin 5s linear infinite;
+  filter: blur(16px); opacity: 0.35; z-index: -1;
+}
+
+.ext-complete-inner {
+  background: var(--bg-surface); border-radius: 13px; padding: 28px 28px 24px;
+  position: relative; overflow: hidden;
+}
+
+/* Noise grain inside complete card */
+.ext-complete-inner::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: var(--noise-url);
+  opacity: 0.04; pointer-events: none; mix-blend-mode: overlay;
+}
+
+.complete-badge {
+  display: inline-block;
+  padding: 3px 12px; border-radius: var(--radius-pill);
+  background: var(--grad-indigo); color: #fff;
+  font-size: 0.7rem; font-weight: 800; letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+.ext-complete-inner h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.3rem; font-weight: 700; margin-bottom: 8px;
+}
+.ext-complete-inner > p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 18px; }
+
+.complete-features { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.complete-feat {
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 13px; border-radius: var(--radius-pill);
+  background: rgba(91,108,246,0.1); border: 1px solid rgba(91,108,246,0.25);
+  font-size: 0.8rem; font-weight: 600; color: var(--indigo-light);
+}
+.complete-feat svg { width: 14px; height: 14px; }
+
+.complete-actions { display: flex; align-items: center; gap: 14px; }
+.complete-ver { font-size: 0.77rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+
+/* ── Tabs wrap ── */
+.ext-tabs-wrap { padding: 0 40px 48px; }
+
+.ext-tabs-label {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.ext-tab-nav {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border); padding-bottom: 0;
+  margin-bottom: 28px;
+}
+
+.ext-tab-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: var(--radius-btn) var(--radius-btn) 0 0;
+  font-size: 0.84rem; font-weight: 600; cursor: pointer;
+  color: var(--text-secondary); border: 1px solid transparent;
+  border-bottom: none; position: relative; bottom: -1px;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.ext-tab-btn:hover { color: var(--text-primary); background: rgba(91,108,246,0.07); }
+.ext-tab-btn.active {
+  color: var(--text-primary); background: var(--bg-surface);
+  border-color: var(--border);
+  border-bottom-color: var(--bg-surface);
+}
+/* Active tab glow indicator */
+.ext-tab-btn.active::after {
+  content: '';
+  position: absolute; top: 0; left: 10px; right: 10px; height: 2px;
+  background: var(--grad-indigo); border-radius: var(--radius-pill);
+  box-shadow: 0 0 10px rgba(91,108,246,0.6);
+}
+
+.ext-tab-icon { display: flex; }
+.ext-tab-icon svg { width: 16px; height: 16px; }
+
+.ext-tab-badge {
+  padding: 1px 7px; border-radius: var(--radius-pill);
+  font-size: 0.62rem; font-weight: 800; letter-spacing: 0.4px;
+}
+.ext-badge-stable { background: rgba(16,185,129,0.15); color: #10B981; }
+.ext-badge-beta   { background: rgba(245,158,11,0.15); color: var(--gold); }
+
+/* ── Tab content ── */
+.ext-tab-body {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 0 var(--radius-card) var(--radius-card) var(--radius-card);
+  padding: 28px; position: relative; overflow: hidden;
+}
+
+/* Noise grain on tab body */
+.ext-tab-body::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: var(--noise-url);
+  opacity: 0.03; pointer-events: none; mix-blend-mode: overlay;
+}
+
+.ext-content-header {
+  display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px;
+}
+.ext-content-icon {
+  width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+  background: rgba(91,108,246,0.12); border: 1px solid rgba(91,108,246,0.25);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--indigo-light);
+}
+.ext-content-icon svg { width: 20px; height: 20px; }
+
+.ext-content-header h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem; font-weight: 700; margin-bottom: 4px;
+  display: flex; align-items: center; gap: 10px;
+}
+.ext-version { font-size: 0.77rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+
+.ext-long-desc { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.72; margin-bottom: 24px; }
+
+/* ── Sections inside tabs ── */
+.ext-section { margin-bottom: 24px; }
+.ext-section-hdr {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.8rem; font-weight: 700; color: var(--text-muted);
+  letter-spacing: 0.5px; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.ext-section-hdr svg { color: var(--indigo-light); }
+
+.ext-setup-list {
+  list-style: none; display: flex; flex-direction: column; gap: 8px;
+}
+.ext-setup-list li {
+  display: flex; gap: 10px; align-items: flex-start;
+  font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6;
+  padding: 10px 14px; background: var(--bg-surface);
+  border: 1px solid var(--border); border-radius: 8px;
+  counter-increment: setup-step;
+}
+.ext-setup-list { counter-reset: setup-step; }
+.ext-setup-list li::before {
+  content: counter(setup-step);
+  flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(91,108,246,0.2); border: 1px solid rgba(91,108,246,0.3);
+  color: var(--indigo-light); font-size: 0.7rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; margin-top: 1px;
+}
+.ext-setup-list code {
+  background: rgba(91,108,246,0.1); border: 1px solid rgba(91,108,246,0.2);
+  padding: 1px 6px; border-radius: 4px; font-size: 0.8rem;
+  color: var(--indigo-light); font-family: 'JetBrains Mono', monospace;
+}
+
+.ext-cmd-list { display: flex; flex-direction: column; gap: 6px; }
+.ext-cmd-row {
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  padding: 9px 14px; background: var(--bg-surface);
+  border: 1px solid var(--border); border-radius: 8px;
+  font-size: 0.83rem;
+  transition: border-color 0.15s;
+}
+.ext-cmd-row:hover { border-color: rgba(91,108,246,0.3); }
+.ext-cmd-row code {
+  font-family: 'JetBrains Mono', monospace; color: var(--indigo-light);
+  font-size: 0.8rem; white-space: nowrap; flex-shrink: 0;
+}
+.ext-cmd-row span { color: var(--text-muted); font-size: 0.8rem; }
+
+.ext-faq-list { display: flex; flex-direction: column; gap: 8px; }
+.ext-faq-item {
+  padding: 14px 16px; background: var(--bg-surface);
+  border: 1px solid var(--border); border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ext-faq-item:hover {
+  border-color: rgba(91,108,246,0.3);
+  box-shadow: 0 4px 14px rgba(91,108,246,0.07);
+}
+.ext-faq-q {
+  font-size: 0.84rem; font-weight: 600; color: var(--text-primary);
+  margin-bottom: 7px;
+}
+.ext-faq-a { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.65; }
+.ext-faq-a code {
+  background: rgba(91,108,246,0.1); border: 1px solid rgba(91,108,246,0.2);
+  padding: 1px 5px; border-radius: 4px; font-size: 0.78rem;
+  color: var(--indigo-light); font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .ext-hero     { padding: 50px 20px 44px; }
+  .ext-complete-wrap { padding: 0 20px 36px; }
+  .ext-tabs-wrap { padding: 0 20px 36px; }
+  .ext-tab-btn  { padding: 9px 12px; font-size: 0.8rem; }
+  .ext-tab-body { padding: 20px; }
+  .ext-cmd-row  { flex-direction: column; gap: 4px; }
+}

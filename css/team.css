@@ -1,0 +1,143 @@
+/* ================================
+   team.css — Team page
+   ================================ */
+
+.team-hero {
+  position: relative;
+  padding: 60px 40px 36px;
+  overflow: hidden;
+}
+
+/* Offset dot-grid (hex-ish) background texture */
+.team-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(139,92,246,0.1) 1.5px, transparent 1.5px),
+    radial-gradient(circle, rgba(139,92,246,0.1) 1.5px, transparent 1.5px);
+  background-size: 32px 56px;
+  background-position: 0 0, 16px 28px;
+  pointer-events: none;
+}
+
+/* Vignette fade */
+.team-hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, transparent 40%, var(--bg-base) 80%);
+  pointer-events: none;
+}
+
+.team-hero-content { position: relative; z-index: 1; }
+.team-hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700; letter-spacing: -0.5px; margin: 12px 0 10px;
+}
+.team-hero p { color: var(--text-secondary); font-size: 0.93rem; max-width: 460px; }
+
+/* ── Team Grid ── */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px; padding: 8px 40px 40px;
+}
+
+.team-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 32px 22px 24px;
+  text-align: center;
+  position: relative; overflow: hidden;
+  transition: border-color 0.2s, transform 0.22s, box-shadow 0.22s;
+}
+
+/* Card grain overlay */
+.team-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: var(--noise-url);
+  opacity: 0.03; pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* Card dot-grid hover texture */
+.team-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(139,92,246,0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0; transition: opacity 0.3s;
+  border-radius: inherit; pointer-events: none;
+}
+.team-card:hover::before { opacity: 1; }
+
+.team-card:hover {
+  border-color: rgba(139,92,246,0.4); transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(139,92,246,0.12), 0 0 0 1px rgba(139,92,246,0.06);
+}
+
+/* Avatar with glow ring */
+.team-avatar {
+  width: 76px; height: 76px; border-radius: 50%;
+  margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem; font-weight: 700; color: #fff;
+  position: relative; z-index: 1;
+  transition: box-shadow 0.3s;
+}
+.team-card:hover .team-avatar {
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.08), 0 0 20px rgba(139,92,246,0.4);
+}
+
+.team-name  { font-weight: 700; font-size: 1rem; margin-bottom: 4px; position: relative; z-index: 1; }
+.team-role  { font-size: 0.77rem; color: var(--indigo-light); font-weight: 600; margin-bottom: 12px; position: relative; z-index: 1; }
+.team-desc  { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; position: relative; z-index: 1; }
+
+.team-links { display: flex; justify-content: center; gap: 10px; position: relative; z-index: 1; }
+.team-link {
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 11px; border-radius: var(--radius-btn);
+  font-size: 0.75rem; font-weight: 600;
+  border: 1px solid var(--border); color: var(--text-secondary);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.team-link:hover { border-color: var(--indigo); color: var(--text-primary); background: rgba(91,108,246,0.08); }
+
+/* ── CurseForge profiles section ── */
+.team-cf-section {
+  padding: 0 40px 48px;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+
+.team-cf-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
+
+.team-cf-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; border-radius: var(--radius-card);
+  background: var(--bg-card); border: 1px solid var(--border);
+  color: var(--text-secondary); font-size: 0.84rem;
+  transition: border-color 0.2s, transform 0.18s, box-shadow 0.18s;
+  min-width: 220px;
+}
+.team-cf-card:hover {
+  border-color: rgba(248,115,22,0.5); transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(248,115,22,0.1);
+  color: var(--text-primary);
+}
+.team-cf-card svg:first-child { color: var(--cf-orange); flex-shrink: 0; }
+.team-cf-card > div { flex: 1; }
+.team-cf-name { font-weight: 700; font-size: 0.88rem; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; }
+.team-cf-sub  { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+.team-cf-card svg:last-child { color: var(--text-muted); flex-shrink: 0; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .team-hero { padding: 40px 20px 24px; }
+  .team-grid { padding: 8px 20px 32px; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .team-cf-section { padding: 0 20px 36px; }
+  .team-cf-links { flex-direction: column; }
+  .team-cf-card { min-width: unset; width: 100%; }
+}
