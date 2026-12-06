@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-06T10:40:00Z",
   "profiles": {
-    "anshbeingreal": { "downloads": null },
+    "anshbeingreal": { "downloads": 3600, "source": "snapshot", "updated": "2026-12-06T10:40:00Z" },
     "dev__ansh": { "downloads": 5600, "source": "snapshot", "updated": "2026-12-06T10:40:00Z" },
     "strawberryproductions": { "downloads": 233700, "source": "snapshot", "updated": "2026-12-06T10:40:00Z" }
   }
