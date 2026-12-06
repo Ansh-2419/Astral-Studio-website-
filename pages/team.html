@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ASTRAL Studio — Team</title>
-  <link rel="icon" href="../images/logo.jpg" type="image/jpeg">
+  <meta name="description" content="Meet the developers behind ASTRAL Studio and see their total CurseForge downloads.">
+  <link rel="icon" href="../images/Icon.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +16,7 @@
 
 <nav class="navbar">
   <a class="nav-logo" href="../index.html">
-    <img src="../images/logo.jpg" alt="ASTRAL Studio">
+    <img src="../images/Icon.webp" alt="ASTRAL Studio">
     <span class="nav-logo-text">ASTRAL</span>
   </a>
   <div class="nav-links">
@@ -29,35 +30,41 @@
 </nav>
 
 <div class="page-content">
-  <div class="team-hero">
-    <span class="eyebrow eyebrow-indigo">The People</span>
-    <h1>ASTRAL Studio</h1>
-    <p>Two Bedrock enthusiasts building DoriosCore, extensions, and community addons for the platform.</p>
-  </div>
 
-  <div class="team-grid" id="teamGrid"></div>
+  <!-- ── HERO ── -->
+  <section class="hero hero-video">
+    <video class="hero-video-el" id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true" disablepictureinpicture>
+      <source src="../images/team_bg.webm" type="video/webm">
+    </video>
+    <div class="hero-video-overlay"></div>
 
-  <div class="team-cf-section">
-    <span class="eyebrow eyebrow-gold" style="margin-bottom:12px">CurseForge Profiles</span>
-    <div class="team-cf-links">
-      <a href="https://www.curseforge.com/members/dev__ansh/projects" target="_blank" class="team-cf-card" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
-        <div>
-          <div class="team-cf-name">dev__ansh</div>
-          <div class="team-cf-sub">Devloper's projects</div>
-        </div>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-      </a>
-      <a href="https://www.curseforge.com/members/anshbeingreal/projects" target="_blank" class="team-cf-card" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
-        <div>
-          <div class="team-cf-name">anshbeingreal</div>
-          <div class="team-cf-sub">Ansh's projects</div>
-        </div>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
-      </a>
+    <div class="hero-content">
+      <!-- NOTE: the file is "Title.webp" (capital T). GitHub Pages is case-sensitive. -->
+      <img
+        class="hero-title-img"
+        src="../images/Title.webp"
+        alt="Addons that redefine Bedrock"
+        draggable="false">
     </div>
-  </div>
+
+    <button class="hero-video-toggle" id="heroVideoToggle" type="button"
+            aria-label="Pause background video" aria-pressed="false">
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16" rx="1"/>
+        <rect x="14" y="4" width="4" height="16" rx="1"/>
+      </svg>
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.3-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/>
+      </svg>
+    </button>
+  </section>
+
+  <!-- ── DEVELOPER CARDS (built by js/team.js from DATA.team in js/data.js) ── -->
+  <main class="team-section">
+    <div class="team-grid" id="teamGrid">
+      <noscript><p class="team-noscript">Turn on JavaScript to see the team.</p></noscript>
+    </div>
+  </main>
 
   <footer>
     <span>© 2025 ASTRAL · ASTRAL Studio</span>

@@ -55,8 +55,8 @@ body {
 
 .hero {
   /* ── ADJUST THE TITLE IMAGE HERE ── */
-  --hero-title-width: 760px;   /* max width of title.webp */
-  --hero-title-x: 0px;         /* nudge right (+) / left (−) */
+  --hero-title-width: 760px;   /* max width of Title.webp (it is centred automatically) */
+  --hero-title-x: 0px;         /* nudge right (+) / left (−) from the centre */
   --hero-title-y: 0px;         /* nudge down (+) / up (−) */
 
   position: relative;
@@ -113,6 +113,7 @@ body {
   display: block;
   width: min(100%, var(--hero-title-width));
   height: auto;
+  margin: 0 auto;              /* centres the title horizontally in the hero */
   transform: translate(var(--hero-title-x), var(--hero-title-y));
   filter: drop-shadow(0 14px 44px rgba(0, 0, 0, 0.2));
   user-select: none;
@@ -354,10 +355,21 @@ ul { list-style: none; }
   display: flex; align-items: center; gap: 10px;
   margin-right: 32px; flex-shrink: 0;
 }
+/* For the Navbar Logo */
 .nav-logo img {
-  width: 40px; height: 40px; border-radius: 18px;
-  object-fit: cover;
-  box-shadow: 0 0 12px rgba(91,108,246,0.5);
+  width: 40px; /* Adjust as needed */
+  height: 40px;
+  object-fit: contain;
+  /* This creates a seamless blue/purple glow directly from the logo's edges */
+  filter: drop-shadow(0 0 10px rgba(91, 108, 246, 0.8)) 
+          drop-shadow(0 0 20px rgba(139, 92, 246, 0.4));
+  transition: filter 0.3s ease;
+}
+
+/* Optional: Make it glow brighter on hover */
+.nav-logo:hover img {
+  filter: drop-shadow(0 0 15px rgba(91, 108, 246, 1)) 
+          drop-shadow(0 0 30px rgba(139, 92, 246, 0.6));
 }
 .nav-logo-text {
   font-family: 'Space Grotesk', sans-serif;

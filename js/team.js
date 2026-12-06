@@ -1,30 +1,159 @@
 'use strict';
 
-function renderTeam() {
-  const grid = document.getElementById('teamGrid');
-  if (!grid) return;
-  grid.innerHTML = DATA.team.map(m => `
-    <div class="team-card">
-      <div class="team-avatar" style="background:${esc(m.color)}">${esc(m.initials)}</div>
-      <div class="team-name">${esc(m.name)}</div>
-      <div class="team-role">${esc(m.role)}</div>
-      <div class="team-desc">${esc(m.desc)}</div>
-      <div class="team-links">
-        <a href="${esc(m.cf)}" target="_blank" class="team-link" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
-          </svg>
-          CurseForge
-        </a>
-        <a href="${esc(m.discord)}" target="_blank" class="team-link" rel="noopener">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
-          </svg>
-          Discord
-        </a>
-      </div>
-    </div>
-  `).join('');
-}
+/* ==================================================================
+   team.js — developer cards on pages/team.html
 
-document.addEventListener('DOMContentLoaded', renderTeam);
+   • Card content (name, desc, pfp, bg, button …) comes from DATA.team in js/data.js
+   • Total downloads come from data/downloads.json. That file is refreshed
+     automatically by a GitHub Action (scripts/update-downloads.mjs), so the
+     page itself never has to call CurseForge (which blocks browsers via CORS).
+   ================================================================== */
+(function () {
+  const ROOT = window.ROOT || '../';                 // set by global.js
+  const DOWNLOADS_URL = ROOT + 'data/downloads.json';
+
+  /* ── helpers ─────────────────────────────────────────────── */
+
+  // "images/team/a.png" → absolute URL. https://, data: and // links pass through.
+  function assetUrl(path) {
+    if (!path) return '';
+    const isAbsolute = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(path);
+    const rel = isAbsolute ? path : ROOT + String(path).replace(/^(?:\.{0,2}\/)+/, '');
+    try { return new URL(rel, document.baseURI).href; } catch (e) { return ''; }
+  }
+
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return [91, 108, 246];
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function initialsOf(m) {
+    if (m.initials) return String(m.initials).toUpperCase();
+    const letters = String(m.name || '?').replace(/[^A-Za-z0-9]+/g, ' ').trim().split(' ')
+      .map((w) => w[0]).join('').slice(0, 2);
+    return (letters || '?').toUpperCase();
+  }
+
+  const formatCount = (n) => (typeof window.formatDL === 'function' ? window.formatDL(n) : String(n));
+
+  /* ── download numbers ────────────────────────────────────── */
+
+  async function loadDownloads() {
+    try {
+      const res = await fetch(DOWNLOADS_URL, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } catch (err) {
+      console.warn('[team] Could not load data/downloads.json — using fallback numbers.', err);
+      return null;
+    }
+  }
+
+  function downloadsFor(member, store) {
+    const key = String(member.cfUsername || '').toLowerCase();
+    const entry = store && store.profiles && store.profiles[key];
+    if (entry && Number.isFinite(entry.downloads)) {
+      return { count: entry.downloads, updated: entry.updated || store.updated || null };
+    }
+    if (Number.isFinite(member.downloadsFallback)) {
+      return { count: member.downloadsFallback, updated: null };
+    }
+    return null;
+  }
+
+  /* ── cards ───────────────────────────────────────────────── */
+
+  function cardHTML(m, i) {
+    const user = m.cfUsername || '';
+    const href = m.buttonUrl ||
+      (user ? 'https://www.curseforge.com/members/' + encodeURIComponent(user) + '/projects' : '#');
+    return `
+      <article class="team-card" id="card-${i}">
+        <div class="team-banner" aria-hidden="true"></div>
+        <div class="team-avatar">
+          <span class="team-avatar-initials" aria-hidden="true">${esc(initialsOf(m))}</span>
+        </div>
+        <h2 class="team-name">${esc(m.name)}</h2>
+        <div class="team-downloads">
+          <span class="team-downloads-label">Total Downloads</span>
+          <span class="team-downloads-value is-loading" aria-live="polite">0.0K</span>
+        </div>
+        <p class="team-desc">${esc(m.desc || '')}</p>
+        <a class="team-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(m.buttonText || 'CurseForge Profile')}</a>
+      </article>`;
+  }
+
+  // Colours, pfp and bg are applied through the DOM (not string-building) so any URL is safe.
+  function applyLook(card, m) {
+    const rgb = hexToRgb(m.color).join(',');
+    card.style.setProperty('--card-accent', 'rgb(' + rgb + ')');
+    card.style.setProperty('--card-glow', 'rgba(' + rgb + ',0.45)');
+
+    const bg = assetUrl(m.bg);
+    if (bg) card.querySelector('.team-banner').style.setProperty('--team-bg', 'url(' + JSON.stringify(bg) + ')');
+
+    const pfp = assetUrl(m.pfp);
+    if (pfp) {
+      const wrap = card.querySelector('.team-avatar');
+      const img = new Image();
+      img.alt = m.name + ' profile picture';
+      img.decoding = 'async';
+      img.addEventListener('load', () => wrap.classList.add('has-img'));
+      img.addEventListener('error', () => img.remove());      // bad path → keep the initials
+      img.src = pfp;
+      wrap.appendChild(img);
+    }
+  }
+
+  function showDownloads(card, member, store) {
+    const el = card.querySelector('.team-downloads-value');
+    const d = downloadsFor(member, store);
+    el.classList.remove('is-loading');
+    if (!d) {
+      el.textContent = '—';
+      el.title = 'Download count not available yet';
+      return;
+    }
+    el.textContent = formatCount(d.count);
+    const when = d.updated ? new Date(d.updated) : null;
+    el.title = 'Total downloads across ' + member.name + "'s CurseForge projects" +
+      (when && !isNaN(when) ? ' · updated ' + when.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+  }
+
+  async function renderTeam() {
+    const grid = document.getElementById('teamGrid');
+    if (!grid || !window.DATA || !Array.isArray(window.DATA.team)) return;
+    const members = window.DATA.team;
+
+    grid.innerHTML = members.map(cardHTML).join('');             // cards appear instantly…
+    members.forEach((m, i) => applyLook(document.getElementById('card-' + i), m));
+
+    const store = await loadDownloads();                          // …numbers fill in a moment later
+    members.forEach((m, i) => showDownloads(document.getElementById('card-' + i), m, store));
+  }
+
+  /* ── hero video pause / play button (same behaviour as the Addons page) ── */
+  function wireHeroVideo() {
+    const video = document.getElementById('heroVideo');
+    const btn = document.getElementById('heroVideoToggle');
+    if (!video || !btn) return;
+    const setUI = (paused) => {
+      btn.classList.toggle('is-paused', paused);
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+    };
+    btn.addEventListener('click', () => {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    });
+    video.addEventListener('pause', () => setUI(true));
+    video.addEventListener('play', () => setUI(false));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderTeam();
+    wireHeroVideo();
+  });
+})();

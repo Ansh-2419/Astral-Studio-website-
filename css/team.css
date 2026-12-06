@@ -1,143 +1,201 @@
 /* ================================
    team.css — Team page
+   Developer cards: background image that fades to dark, round pfp,
+   name, total CurseForge downloads, description, pill button.
    ================================ */
 
-.team-hero {
-  position: relative;
-  padding: 60px 40px 36px;
-  overflow: hidden;
+.team-section { position: relative; z-index: 2; }
+
+.team-noscript {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-secondary);
 }
 
-/* Offset dot-grid (hex-ish) background texture */
-.team-hero::before {
-  content: '';
-  position: absolute; inset: 0;
-  background-image:
-    radial-gradient(circle, rgba(139,92,246,0.1) 1.5px, transparent 1.5px),
-    radial-gradient(circle, rgba(139,92,246,0.1) 1.5px, transparent 1.5px);
-  background-size: 32px 56px;
-  background-position: 0 0, 16px 28px;
-  pointer-events: none;
-}
-
-/* Vignette fade */
-.team-hero::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 50% 0%, transparent 40%, var(--bg-base) 80%);
-  pointer-events: none;
-}
-
-.team-hero-content { position: relative; z-index: 1; }
-.team-hero h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  font-weight: 700; letter-spacing: -0.5px; margin: 12px 0 10px;
-}
-.team-hero p { color: var(--text-secondary); font-size: 0.93rem; max-width: 460px; }
-
-/* ── Team Grid ── */
+/* ── Grid: 3 across on desktop, wraps to 2 / 1 on smaller screens ── */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px; padding: 8px 40px 40px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 340px));
+  justify-content: center;
+  gap: 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 24px 88px;
 }
 
+/* ── Card ── */
 .team-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 32px 22px 24px;
+  /* set per member by js/team.js from the "color" field in data.js */
+  --card-accent: rgb(91, 108, 246);
+  --card-glow: rgba(91, 108, 246, 0.45);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  position: relative; overflow: hidden;
-  transition: border-color 0.2s, transform 0.22s, box-shadow 0.22s;
+  min-height: 480px;
+  padding: 40px 26px 28px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, #0a0d2a 0%, #101630 42%, #1a2335 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
-
-/* Card grain overlay */
-.team-card::after {
-  content: '';
-  position: absolute; inset: 0;
-  background-image: var(--noise-url);
-  opacity: 0.03; pointer-events: none;
-  mix-blend-mode: overlay;
-}
-
-/* Card dot-grid hover texture */
-.team-card::before {
-  content: '';
-  position: absolute; inset: 0;
-  background-image: radial-gradient(circle, rgba(139,92,246,0.07) 1px, transparent 1px);
-  background-size: 20px 20px;
-  opacity: 0; transition: opacity 0.3s;
-  border-radius: inherit; pointer-events: none;
-}
-.team-card:hover::before { opacity: 1; }
 
 .team-card:hover {
-  border-color: rgba(139,92,246,0.4); transform: translateY(-5px);
-  box-shadow: 0 16px 40px rgba(139,92,246,0.12), 0 0 0 1px rgba(139,92,246,0.06);
+  transform: translateY(-5px);
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
 }
 
-/* Avatar with glow ring */
+/* Background image (the "bg" field). Fades into the dark card colour.
+   With no image it shows a soft glow in the member's colour instead. */
+.team-banner {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 62%;
+  z-index: -1;
+  background:
+    var(--team-bg, none) center / cover no-repeat,
+    radial-gradient(ellipse 85% 75% at 50% 0%, var(--card-glow), transparent 75%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 25%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 25%, transparent 100%);
+}
+
+/* ── Profile picture (the "pfp" field) ── */
 .team-avatar {
-  width: 76px; height: 76px; border-radius: 50%;
-  margin: 0 auto 16px;
-  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  width: 132px;
+  height: 132px;
+  margin-bottom: 22px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--card-accent);
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.08),
+    0 14px 34px rgba(0, 0, 0, 0.55),
+    0 0 36px var(--card-glow);
+}
+.team-avatar-initials {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.5rem; font-weight: 700; color: #fff;
-  position: relative; z-index: 1;
-  transition: box-shadow 0.3s;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
 }
-.team-card:hover .team-avatar {
-  box-shadow: 0 0 0 3px rgba(255,255,255,0.08), 0 0 20px rgba(139,92,246,0.4);
+.team-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.team-avatar.has-img img { opacity: 1; }
+.team-avatar.has-img .team-avatar-initials { visibility: hidden; }
+
+/* ── Text ── */
+.team-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
 }
 
-.team-name  { font-weight: 700; font-size: 1rem; margin-bottom: 4px; position: relative; z-index: 1; }
-.team-role  { font-size: 0.77rem; color: var(--indigo-light); font-weight: 600; margin-bottom: 12px; position: relative; z-index: 1; }
-.team-desc  { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; position: relative; z-index: 1; }
-
-.team-links { display: flex; justify-content: center; gap: 10px; position: relative; z-index: 1; }
-.team-link {
-  display: flex; align-items: center; gap: 5px;
-  padding: 5px 11px; border-radius: var(--radius-btn);
-  font-size: 0.75rem; font-weight: 600;
-  border: 1px solid var(--border); color: var(--text-secondary);
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
+.team-downloads {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 14px;
 }
-.team-link:hover { border-color: var(--indigo); color: var(--text-primary); background: rgba(91,108,246,0.08); }
-
-/* ── CurseForge profiles section ── */
-.team-cf-section {
-  padding: 0 40px 48px;
-  display: flex; flex-direction: column; align-items: flex-start;
+.team-downloads-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+.team-downloads-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.team-downloads-value.is-loading {
+  color: transparent;
+  user-select: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.07), rgba(255,255,255,0.18), rgba(255,255,255,0.07));
+  background-size: 200% 100%;
+  animation: team-shimmer 1.2s linear infinite;
+}
+@keyframes team-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
 }
 
-.team-cf-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
-
-.team-cf-card {
-  display: flex; align-items: center; gap: 14px;
-  padding: 14px 18px; border-radius: var(--radius-card);
-  background: var(--bg-card); border: 1px solid var(--border);
-  color: var(--text-secondary); font-size: 0.84rem;
-  transition: border-color 0.2s, transform 0.18s, box-shadow 0.18s;
-  min-width: 220px;
+.team-desc {
+  flex-grow: 1;                 /* pushes the button to the bottom of the card */
+  margin-bottom: 28px;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.74);
+  text-wrap: pretty;
 }
-.team-cf-card:hover {
-  border-color: rgba(248,115,22,0.5); transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(248,115,22,0.1);
-  color: var(--text-primary);
-}
-.team-cf-card svg:first-child { color: var(--cf-orange); flex-shrink: 0; }
-.team-cf-card > div { flex: 1; }
-.team-cf-name { font-weight: 700; font-size: 0.88rem; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; }
-.team-cf-sub  { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
-.team-cf-card svg:last-child { color: var(--text-muted); flex-shrink: 0; }
 
-/* ── Responsive ── */
-@media (max-width: 768px) {
-  .team-hero { padding: 40px 20px 24px; }
-  .team-grid { padding: 8px 20px 32px; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .team-cf-section { padding: 0 20px 36px; }
-  .team-cf-links { flex-direction: column; }
-  .team-cf-card { min-width: unset; width: 100%; }
+/* ── Pill button (the "buttonText" field) ── */
+.team-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 260px;
+  min-height: 52px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: #00A3FF;
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.team-btn:hover {
+  background: #0091e6;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 10px 24px rgba(0, 163, 255, 0.35);
+}
+.team-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ── Small screens ── */
+@media (max-width: 480px) {
+  .team-grid { padding: 36px 16px 64px; gap: 20px; }
+  .team-card { min-height: 440px; padding: 34px 20px 24px; }
+  .team-avatar { width: 116px; height: 116px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card, .team-btn, .team-avatar img { transition: none; }
+  .team-card:hover, .team-btn:hover { transform: none; }
+  .team-downloads-value.is-loading { animation: none; }
 }
