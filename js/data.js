@@ -109,13 +109,14 @@ window.DATA = {
         {
             name: "MasterAatib",
             role: "Developer",
-            desc: "I am Creator and Owner of Strawberry-Production-HQ.",
+            desc: "Owner of Strawberry productions aka. SPHQ, Developer of 'Genshin X Craft'|.",
             cfUsername: "strawberryproductions",
             pfp: "https://media.forgecdn.net/avatars/1374/789/638892282111361832.png",
             bg: "https://i.pinimg.com/1200x/15/38/5b/15385b496b92328c13245d019b8e5bc5.jpg",
             initials: "MA",
             color: "#5B6CF6",
-            buttonText: "CurseForge",
+            buttonUrl:"https://masteraatib.github.io/strawberry-productions/",
+            buttonText: "SPHQ Website",
             downloadsFallback: 233700,
         },
         // ... other members
