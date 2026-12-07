@@ -205,6 +205,13 @@
   transform: rotateY(180deg);
 }
 
+/* Only the visible face receives pointer input.
+   This keeps the rotated front face from covering links on the back. */
+.card-front { pointer-events: auto; }
+.card-back { pointer-events: none; }
+.card-flip-wrap.flipped .card-front { pointer-events: none; }
+.card-flip-wrap.flipped .card-back { pointer-events: auto; }
+
 /* ── Shared face styles ── */
 .card-front,
 .card-back {
