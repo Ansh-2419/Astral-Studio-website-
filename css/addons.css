@@ -205,13 +205,6 @@
   transform: rotateY(180deg);
 }
 
-/* Only the visible face receives pointer input.
-   This keeps the rotated front face from covering links on the back. */
-.card-front { pointer-events: auto; }
-.card-back { pointer-events: none; }
-.card-flip-wrap.flipped .card-front { pointer-events: none; }
-.card-flip-wrap.flipped .card-back { pointer-events: auto; }
-
 /* ── Shared face styles ── */
 .card-front,
 .card-back {
@@ -350,6 +343,27 @@
   border-color: rgba(91,108,246,.35);
 }
 
+/* ── Only the face turned toward the viewer can be clicked, tapped or tabbed to ──
+   Without this the hidden front face still sits on top in 3D and swallows every click
+   meant for the buttons on the back (they just flipped the card again).
+   The 0.21s delay hides a face at the moment it is edge-on, so the flip animation looks the same. */
+.card-front {
+  visibility: visible;
+  transition: border-color .2s, box-shadow .2s, visibility 0s linear 0s;
+}
+.card-back {
+  visibility: hidden;
+  transition: visibility 0s linear .21s;
+}
+.card-flip-wrap.flipped .card-front {
+  visibility: hidden;
+  transition: border-color .2s, box-shadow .2s, visibility 0s linear .21s;
+}
+.card-flip-wrap.flipped .card-back {
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
 /* Noise grain on back */
 .card-back-noise {
   position: absolute; inset: 0; pointer-events: none;
@@ -400,12 +414,32 @@
   overflow: hidden;
 }
 
-/* Platform link buttons */
+/* Platform link buttons: the two big ones (.back-main) + extra squares (.back-extra) */
 .card-back-links {
-  display: flex; gap: 14px;
+  display: flex; flex-direction: column;
+  gap: 12px;
   width: 100%; padding: 4px 0;
   flex: 1; align-items: center; justify-content: center;
 }
+.back-main {
+  display: flex; gap: 14px;
+  width: 100%; justify-content: center;
+}
+/* Extra squares present -> the two big buttons get more compact so everything fits on the card */
+.card-back.has-extra .back-link { padding: 10px 8px; gap: 5px; }
+.card-back.has-extra .back-platform-icon { width: 38px; height: 38px; border-radius: 10px; }
+.card-back.has-extra .back-platform-icon svg { width: 28px; height: 28px; }
+.card-back.has-extra .back-platform-name { font-size: .64rem; }
+
+/* 5+ extra squares (two rows) -> tighten the header too */
+.card-back.dense .card-back-logo { width: 40px; height: 40px; margin-bottom: 0; }
+.card-back.dense .card-back-header { gap: 5px; padding-bottom: 10px; }
+.card-back.dense .card-back-note { -webkit-line-clamp: 2; }
+.card-back.dense .back-square { width: 40px; height: 40px; flex-basis: 40px; }
+.card-back.dense .back-square svg,
+.card-back.dense .back-square img { width: 20px; height: 20px; }
+/* Safety net: more than ~8 buttons scroll inside this area instead of spilling off the card */
+.card-back.dense .back-extra { max-height: 88px; overflow-y: auto; scrollbar-width: thin; }
 
 .back-link {
   flex: 1; max-width: 110px;
@@ -455,6 +489,46 @@
 .back-platform-name {
   font-size: .68rem; font-weight: 800; letter-spacing: .4px;
   font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Extra square link buttons (Discord, YouTube, your own icon …) ── */
+.back-extra {
+  display: flex; flex-wrap: wrap;
+  justify-content: center; gap: 8px;
+  width: 100%;
+}
+.back-square {
+  --link-color: #8B9BFF;                       /* set per button from data.js */
+  position: relative;
+  width: 44px; height: 44px; flex: 0 0 44px;
+  display: grid; place-items: center;
+  border-radius: 11px;
+  color: var(--link-color);
+  /* fallback for older browsers, replaced below where color-mix() exists */
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.18);
+  background: color-mix(in srgb, var(--link-color) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--link-color) 42%, transparent);
+  text-decoration: none;
+  transition: transform .18s, box-shadow .18s, background .18s, border-color .18s;
+}
+.back-square:hover,
+.back-square:focus-visible {
+  transform: translateY(-3px);
+  background: color-mix(in srgb, var(--link-color) 24%, transparent);
+  border-color: var(--link-color);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--link-color) 38%, transparent);
+  outline: none;
+}
+.back-square svg,
+.back-square img {
+  width: 22px; height: 22px;
+  object-fit: contain;
+}
+.back-square img { position: relative; z-index: 1; }
+.back-square-letter {                          /* shows only if a custom icon image can't be loaded */
+  position: absolute;
+  font: 800 .95rem 'Space Grotesk', sans-serif;
 }
 
 /* Back hint */

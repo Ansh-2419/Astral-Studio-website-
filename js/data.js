@@ -2,6 +2,31 @@
  * data.ts — ASTRAL Studio addon registry
  * Source TypeScript; compiled to js/data.js
  */
+/* ─────────────────────────────────────────────────────────────────────────
+   ADDON CARDS (index.html) — what you can set on every addon below
+
+     cfUrl, mcpdlUrl   the two big buttons on the back of the card (leave null / delete to hide one)
+
+     links: [ … ]      OPTIONAL extra SQUARE buttons for any other website.
+                       Add a line = add a button.  Delete the line = remove the button.
+
+   Each entry in links: [ … ] looks like ONE of these:
+
+     1) A built-in platform (icon + colour come for free):
+          { type: 'discord', url: 'https://discord.gg/your-invite' }
+        types: discord, youtube, github, patreon, kofi, modrinth, x, twitch,
+               reddit, instagram, bluesky, telegram, website (generic globe)
+
+     2) Any other site, with its OWN icon:
+          { url: 'https://example.com/wiki', label: 'Wiki', icon: 'images/icons/wiki.png', color: '#8B5CF6' }
+        - url ..... where the button goes (must start with https://)
+        - label ... name shown when you hover the button (also used by screen readers)
+        - icon .... an image file (put it in images/icons/ — path starts at the site's root folder,
+                    or use a full https:// link) OR paste raw <svg …> markup
+        - color ... optional accent colour of the button (#rrggbb)
+
+     You can also override a built-in type:  { type: 'discord', url: '…', label: 'Join our server', color: '#7289DA' }
+   ───────────────────────────────────────────────────────────────────────── */
 window.DATA = {
     comingSoon: [
         {
@@ -23,6 +48,12 @@ window.DATA = {
             shortNote: 'Requires UtilityCraft. Adds deep industrial progression, advanced resource processing & factory automation.',
             cfUrl: 'https://www.curseforge.com/minecraft-bedrock/addons/advance-chemistry',
             mcpdlUrl: 'https://mcpedl.com',
+            // 👇 Optional extra square buttons — remove the // at the start of the lines to try it
+            // links: [
+            //     { type: 'discord', url: 'https://discord.gg/your-invite' },
+            //     { type: 'youtube', url: 'https://www.youtube.com/@yourchannel' },
+            //     { url: 'https://example.com/wiki', label: 'Wiki', icon: 'images/icons/wiki.png', color: '#8B5CF6' },
+            // ],
         },
         {
             id: 'utility-quest-book',
@@ -82,7 +113,7 @@ window.DATA = {
     //
     // Image paths start from the site's root folder — drop files into /images/team/.
     // ─────────────────────────────────────────────────────────────────
-    team: [
+     team: [
         {
             name: "AnshBeingReal",
             role: "Developer",

@@ -56,24 +56,79 @@ function renderComingSoon() {
             `</div>` +
             `</div>`;
 }
+/* ── Link buttons on the back of a card ── */
+
+/** Only real web links (and mailto:) are allowed; anything else is dropped. */
+function safeUrl(u) {
+    const s = String(u || '').trim();
+    return /^(https?:\/\/|mailto:)/i.test(s) ? s : '';
+}
+/** Accepts #rgb / #rrggbb / #rrggbbaa only, so a typo can never break the page's styles. */
+function safeColor(c) {
+    const s = String(c || '').trim();
+    return /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(s) ? s : '';
+}
+/** "images/icons/x.png" (from the site root) -> usable URL; https:// and data: links pass through. */
+function assetUrl(path) {
+    const p = String(path || '').trim();
+    if (!p)
+        return '';
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(p))
+        return p;
+    return window.ROOT + p.replace(/^(?:\.{0,2}\/)+/, '');
+}
+/** A custom icon is either "<svg …>" markup or an image path / URL. */
+function customIconHTML(icon, label) {
+    if (/^\s*<svg[\s>]/i.test(icon))
+        return icon;
+    // The letter sits underneath the image: if the image file is missing the letter stays visible.
+    const letter = window.esc(String(label || '?').trim().charAt(0).toUpperCase() || '?');
+    return `<span class="back-square-letter" aria-hidden="true">${letter}</span>` +
+        `<img src="${window.esc(assetUrl(icon))}" alt="" loading="lazy" onerror="this.remove()">`;
+}
+
+/** The two big buttons (CurseForge / MCPEDL). */
+function mainLinkHTML(url, cls, logo, name) {
+    const href = safeUrl(url);
+    if (!href)
+        return '';
+    return `<a href="${window.esc(href)}" target="_blank" rel="noopener noreferrer"
+            class="back-link ${cls}" onclick="event.stopPropagation()">
+           <div class="back-platform-icon">${logo}</div>
+           <span class="back-platform-name">${name}</span>
+         </a>`;
+}
+
+/** One extra square button, from an entry of an addon's  links: [ … ]  list in data.js. */
+function extraLinkHTML(link) {
+    if (!link)
+        return '';
+    const href = safeUrl(link.url);
+    if (!href)
+        return '';
+    const type = (window.LINK_TYPES || {})[String(link.type || '').toLowerCase()] || {};
+    const label = String(link.label || type.label || 'Link');
+    const color = safeColor(link.color) || type.color || '#8B9BFF';
+    const icon = link.icon
+        ? customIconHTML(link.icon, label)
+        : (type.icon || (window.LINK_TYPES && window.LINK_TYPES.website ? window.LINK_TYPES.website.icon : ''));
+    return `<a class="back-square" href="${window.esc(href)}" target="_blank" rel="noopener noreferrer"
+            title="${window.esc(label)}" aria-label="${window.esc(label)}"
+            style="--link-color:${color}" onclick="event.stopPropagation()">${icon}</a>`;
+}
+
 /* ── Flip card (Dorios + Standalone) ── */
 function addonCard(a, tagLabel, tagClass) {
-    const backLinks = [
-        a.cfUrl
-            ? `<a href="${window.esc(a.cfUrl)}" target="_blank" rel="noopener"
-            class="back-link back-cf" onclick="event.stopPropagation()">
-           <div class="back-platform-icon">${CF_LOGO}</div>
-           <span class="back-platform-name">CurseForge</span>
-         </a>`
-            : '',
-        a.mcpdlUrl
-            ? `<a href="${window.esc(a.mcpdlUrl)}" target="_blank" rel="noopener"
-            class="back-link back-mcpdl" onclick="event.stopPropagation()">
-           <div class="back-platform-icon">${MCPDL_LOGO}</div>
-           <span class="back-platform-name">MCPEDL</span>
-         </a>`
-            : '',
-    ].join('');
+    const main = mainLinkHTML(a.cfUrl, 'back-cf', CF_LOGO, 'CurseForge') +
+        mainLinkHTML(a.mcpdlUrl, 'back-mcpdl', MCPDL_LOGO, 'MCPEDL');
+    const extraList = (Array.isArray(a.links) ? a.links : []).map(extraLinkHTML).filter(Boolean);
+    const extras = extraList.join('');
+    // The back of the card adapts to how many extra buttons there are:
+    //   1-4 extras -> one row, the two big buttons get more compact
+    //   5+  extras -> two rows, the header is tightened as well (about 8 buttons fit)
+    const backClass = extraList.length ? (extraList.length > 4 ? ' has-extra dense' : ' has-extra') : '';
+    const backLinks = (main ? `<div class="back-main">${main}</div>` : '') +
+        (extras ? `<div class="back-extra">${extras}</div>` : '');
     return `
     <div class="card-flip-wrap" onclick="handleCardClick(this, event)">
       <div class="card-inner">
@@ -103,7 +158,7 @@ function addonCard(a, tagLabel, tagClass) {
         </div>
 
         <!-- BACK -->
-        <div class="card-back">
+        <div class="card-back${backClass}">
           <div class="card-back-noise"></div>
           <div class="card-back-header">
             <img class="card-back-logo" src="${window.IMG}${window.esc(a.thumb)}" alt="${window.esc(a.title)}">
