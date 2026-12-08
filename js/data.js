@@ -123,7 +123,7 @@ window.DATA = {
             bg: "../images/team/anas_dev_banner.webp",    // e.g. "images/team/dev-ansh-bg.jpg"
             initials: "DA",
             color: "#5B6CF6",
-            downloadsFallback: 3600,
+            downloadsFallback: 4200,
         },
         {
             name: "Dev_Ansh",
@@ -148,7 +148,7 @@ window.DATA = {
             color: "#5B6CF6",
             buttonUrl:"https://masteraatib.github.io/strawberry-productions/",
             buttonText: "SPHQ Website",
-            downloadsFallback: 233700,
+            downloadsFallback: 234400,
         },
         // ... other members
     ],
