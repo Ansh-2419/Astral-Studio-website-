@@ -82,6 +82,8 @@
         </div>
         <p class="team-desc">${esc(m.desc || '')}</p>
         <a class="team-btn" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(m.buttonText || 'CurseForge Profile')}</a>
+        <div class="team-links">${(m.extraLinks || []).filter((l) => /^https?:\/\//i.test(l.url)).map((l) =>
+          `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.text)}</a>`).join('')}</div>
       </article>`;
   }
 

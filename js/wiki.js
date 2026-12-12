@@ -4,7 +4,7 @@
  *  - hub of addon cards  (pages/wiki.html)
  *  - one wiki per addon  (pages/wiki.html?addon=<id>)
  *  - collapsible sections, global search, Discord support block
- * Content lives in js/wiki-data.js (full wikis) and js/data.js (basic wikis for the rest).
+ * Content lives in js/wiki-data.js (full wikis) and js/UC.js, GC.js, ST.js (basic wikis for the rest).
  */
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -12,13 +12,20 @@ const params = new URLSearchParams(location.search);
 
 /* ───────── data ───────── */
 function buildAddons() {
-  const full = (window.WIKI && window.WIKI.addons) || [];
+  const family = (cat) => cat ? [cat.root, ...cat.extensions.filter(x => !x.community)]
+    .map(x => ({ ...x, kind: cat.label })) : [];
+  const pool = [
+    ...family(window.ASTRAL_UC),
+    ...family(window.ASTRAL_GC),
+    ...(window.ASTRAL_ST || []).map(a => ({ ...a, kind: 'Standalone' })),
+  ];
+  /* Full wikis take their download links from UC.js / GC.js / ST.js */
+  const full = ((window.WIKI && window.WIKI.addons) || []).map(w => {
+    const d = pool.find(a => a.id === w.id);
+    return d ? { ...w, cf: d.cfUrl, mcpdl: d.mcpdlUrl } : w;
+  });
   const have = new Set(full.map(a => a.id));
   const all = [...full];
-  const pool = [
-    ...(DATA.dorios || []).map(a => ({ ...a, kind: 'Dorios Expansion' })),
-    ...(DATA.standalone || []).map(a => ({ ...a, kind: 'Standalone' })),
-  ];
   pool.filter(a => !have.has(a.id)).forEach(a => {
     const sections = [{
       id: 'overview', title: 'Overview', icon: 'info',
@@ -73,7 +80,7 @@ const chev = '<svg class="wk-chev" width="16" height="16" viewBox="0 0 24 24" fi
 function renderHub() {
   $('#wkCards').innerHTML = ADDONS.map(a => `
     <a class="wk-card" href="${wikiUrl(a.id)}" style="--accent:${esc(a.accent || '#5B6CF6')}">
-      <div class="wk-card-img"><img src="${IMG}${esc(a.thumb)}" alt="" loading="lazy"></div>
+      <div class="wk-card-img"><img src="${esc(imgUrl(a.thumb))}" ${IMG_FALLBACK} alt="" loading="lazy"></div>
       <div class="wk-card-body">
         <span class="wk-badge">${esc(a.kind || 'Addon')}</span>
         <h3>${esc(a.name)}</h3>
@@ -178,7 +185,7 @@ function renderAddon(a) {
   el.innerHTML = `
     <nav class="wk-crumb" aria-label="Breadcrumb"><a href="${wikiUrl()}">Wiki</a><span>›</span><span>${esc(a.name)}</span></nav>
     <div class="wk-head" style="--accent:${esc(a.accent || '#5B6CF6')}">
-      <img class="wk-head-img" src="${IMG}${esc(a.thumb)}" alt="">
+      <img class="wk-head-img" src="${esc(imgUrl(a.thumb))}" ${IMG_FALLBACK} alt="">
       <div class="wk-head-txt">
         <div class="wk-badges"><span class="wk-badge">${esc(a.kind || 'Addon')}</span>
           ${a.version ? `<span class="wk-badge ghost">v${esc(a.version)}</span>` : ''}

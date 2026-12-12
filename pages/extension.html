@@ -3,28 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ASTRAL Studio — Extension</title>
-  <meta name="description" content="Browse Utility Craft and Genshin X Craft addons and extensions. Sort by recommended, A–Z, most downloaded or most liked.">
+  <title>ASTRAL Studio — Extensions</title>
+  <!-- SEO:START -->
+  <meta name="description" content="Extensions for Utility Craft and Genshin X Craft. Get the main addon and add more on top.">
   <meta name="theme-color" content="#5B6CF6">
-  <link rel="canonical" href="https://YOUR-DOMAIN.com/pages/extension.html">
-  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://ansh-2419.github.io/Astral-Studio-website-/pages/extension.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/favicon-192.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <meta property="og:site_name" content="ASTRAL Studio">
-  <meta property="og:title" content="Dorios Extension — Modular Addons for DoriosCore">
-  <meta property="og:description" content="Browse Utility Craft and Genshin X Craft addons and extensions. Sort by recommended, A–Z, most downloaded or most liked.">
-  <meta property="og:url" content="https://YOUR-DOMAIN.com/pages/extension.html">
-  <meta property="og:image" content="https://YOUR-DOMAIN.com/images/og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ASTRAL Studio — Extensions">
+  <meta property="og:description" content="Extensions for Utility Craft and Genshin X Craft. Get the main addon and add more on top.">
+  <meta property="og:url" content="https://ansh-2419.github.io/Astral-Studio-website-/pages/extension.html">
+  <meta property="og:image" content="https://ansh-2419.github.io/Astral-Studio-website-/images/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ASTRAL Studio — Addons that redefine Bedrock">
+  <meta property="og:image:alt" content="ASTRAL Studio logo with the tagline “Beyond imagination, into creation.”">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dorios Extension — Modular Addons for DoriosCore">
-  <meta name="twitter:description" content="Browse Utility Craft and Genshin X Craft addons and extensions. Sort by recommended, A–Z, most downloaded or most liked.">
-  <meta name="twitter:image" content="https://YOUR-DOMAIN.com/images/og-image.jpg">
-  <link rel="icon" href="../images/Icon.webp" type="image/webp">
+  <meta name="twitter:title" content="ASTRAL Studio — Extensions">
+  <meta name="twitter:description" content="Extensions for Utility Craft and Genshin X Craft. Get the main addon and add more on top.">
+  <meta name="twitter:image" content="https://ansh-2419.github.io/Astral-Studio-website-/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="ASTRAL Studio logo with the tagline “Beyond imagination, into creation.”">
+  <!-- SEO:END -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/extension.css">
 </head>
@@ -47,63 +53,47 @@
 
 <div class="page-content">
 
-  <!-- Hero -->
-  <div class="ext-hero">
-    <div class="ext-hero-grid"></div>
-    <div class="ext-hero-orbs">
-      <div class="ext-orb ext-orb-1"></div>
-      <div class="ext-orb ext-orb-2"></div>
-    </div>
-    <div class="ext-hero-content">
-      <span class="eyebrow eyebrow-indigo">DoriosCore</span>
-      <h1>Dorios <em>Extension</em></h1>
-      <p>Modular add-ons built on top of DoriosCore. Extend your world with quest chains, quick-trigger actions, and in-game documentation — all without touching a line of vanilla code.</p>
-    </div>
-  </div>
+  <!-- ── Video banner (cropped to 4:1) — changes with the category ── -->
+  <header class="xt-banner">
+    <video class="xt-banner-video" id="bannerVideo" autoplay muted loop playsinline aria-hidden="true" disablepictureinpicture></video>
+    <div class="xt-banner-shade"></div>
+    <h1 class="xt-banner-title" id="bannerTitle">Extensions</h1>
+    <button class="xt-banner-toggle" id="bannerToggle" type="button" aria-label="Pause video">❚❚</button>
+  </header>
 
-  <!-- Complete Package Card -->
-  <div class="ext-complete-wrap">
-    <div class="ext-complete-border">
-      <div class="ext-complete-inner" id="completeCard"></div>
+  <main class="xt-wrap">
+    <div class="xt-search">
+      <input type="search" id="xtSearch" placeholder="Search extensions…" aria-label="Search extensions" autocomplete="off">
     </div>
-  </div>
 
-  <!-- Addon catalog: category + sort -->
-  <section class="cat-wrap" aria-label="Browse addons">
-    <div class="cat-toolbar">
-      <div class="cat-chips" id="catChips" role="tablist" aria-label="Category"></div>
-      <label class="cat-sort">
-        <span>Sort by</span>
-        <select id="catSort" aria-label="Sort addons">
-          <option value="recommended">Recommended</option>
-          <option value="az">A – Z</option>
-          <option value="downloads">Most downloaded</option>
-          <option value="likes">Most liked</option>
-        </select>
-      </label>
-    </div>
-    <div class="cat-grid" id="catGrid" aria-live="polite"></div>
-  </section>
+    <div class="xt-chips" id="xtChips" role="group" aria-label="Category"></div>
 
-  <!-- Extension tabs -->
-  <div class="ext-tabs-wrap">
-    <div class="ext-tabs-label">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-      Extensions
+    <!-- Main (root) addon(s) -->
+    <div class="xt-roots" id="xtRoots"></div>
+
+    <div class="xt-sortbar">
+      <span class="xt-sort-label">Sort by</span>
+      <div class="xt-seg" id="xtSort" role="group" aria-label="Sort extensions">
+        <button type="button" data-sort="recommended">Recommended</button>
+        <button type="button" data-sort="downloads">Most downloaded</button>
+        <button type="button" data-sort="likes">Most liked</button>
+        <button type="button" data-sort="az">A to Z</button>
+      </div>
+      <span class="xt-count" id="xtCount" aria-live="polite"></span>
     </div>
-    <div class="ext-tab-nav" id="extTabNav"></div>
-    <div class="ext-tab-body" id="extTabBody"></div>
-  </div>
+
+    <div class="xt-grid" id="xtGrid"></div>
+  </main>
 
   <footer>
-    <span>© 2025 ASTRAL · ASTRAL Studio</span>
+    <span>© 2025 ASTRAL Studio · Unofficial Minecraft Community</span>
     <div class="footer-links"><a href="#">Terms</a><a href="#">Privacy</a></div>
   </footer>
 </div>
 
 <div class="modal-backdrop" id="loginModal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
     <div class="modal-logo"><img src="../images/Icon.webp" width="44" height="44" alt=""></div>
     <h2 class="modal-title">Sign in to ASTRAL</h2>
     <p class="modal-sub">Google sign-in keeps spam downloads and fake uploads away.</p>
@@ -116,8 +106,10 @@
 </div>
 <div class="toast" id="toast"><span class="toast-icon"></span><span class="toast-msg"></span></div>
 
-<script src="../js/data.js"></script>
+<script src="../js/UC.js"></script>
+<script src="../js/GC.js"></script>
 <script src="../js/global.js"></script>
+<script src="../js/link-icons.js"></script>
 <script src="../js/extension.js"></script>
 </body>
 </html>

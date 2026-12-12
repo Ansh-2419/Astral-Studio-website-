@@ -39,11 +39,13 @@ const fmt = (n) => (n == null ? 'n/a' : n.toLocaleString('en-US'));
 
 /* ── read the team list straight from js/data.js ───────────────── */
 async function loadSiteData() {
-  const src = await readFile(path.join(ROOT, 'js', 'data.js'), 'utf8');
   const sandbox = { window: {} };
-  vm.runInNewContext(src, sandbox, { timeout: 2000 });
+  for (const file of ['data.js', 'UC.js', 'GC.js', 'ST.js']) {
+    vm.runInNewContext(await readFile(path.join(ROOT, 'js', file), 'utf8'), sandbox, { timeout: 2000 });
+  }
   const data = sandbox.window.DATA;
   if (!data || !Array.isArray(data.team)) throw new Error('js/data.js has no DATA.team array');
+  data.addons = sandbox.window;
   return data;
 }
 
@@ -121,7 +123,9 @@ async function getApiContext(siteData) {
 
   // CurseForge has no "username → id" lookup, so learn the ids from the studio's own projects.
   const slugs = new Set();
-  for (const list of [siteData.comingSoon, siteData.dorios, siteData.standalone]) {
+  const { ASTRAL_UC: uc, ASTRAL_GC: gc, ASTRAL_ST: st } = siteData.addons;
+  const own = [...uc.extensions, gc.root, ...st];
+  for (const list of [own]) {
     for (const a of list || []) {
       const slug = a.cfUrl && a.cfUrl.split('/').filter(Boolean).pop();
       if (slug) slugs.add(slug);

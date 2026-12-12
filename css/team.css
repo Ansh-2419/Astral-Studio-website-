@@ -187,6 +187,10 @@
   outline-offset: 3px;
 }
 
+.team-links { display: flex; justify-content: center; gap: 16px; margin-top: 14px; min-height: 22px; }
+.team-links a { font-size: 0.85rem; font-weight: 600; color: rgba(255, 255, 255, 0.82); text-underline-offset: 3px; }
+.team-links a:hover { color: #fff; }
+
 /* ── Small screens ── */
 @media (max-width: 480px) {
   .team-grid { padding: 36px 16px 64px; gap: 20px; }

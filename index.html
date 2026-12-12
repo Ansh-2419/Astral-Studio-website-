@@ -4,24 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ASTRAL Studio — Addons</title>
-  <meta name="description" content="Discover and download premium Minecraft Bedrock addons built on DoriosCore — Advance Chemistry, Utility Quest Book, Project Bee and more.">
+  <!-- SEO:START -->
+  <meta name="description" content="Minecraft Bedrock addons by ASTRAL Studio: Utility Craft, Genshin X Craft and standalone addons, maps and texture packs.">
   <meta name="theme-color" content="#5B6CF6">
-  <link rel="canonical" href="https://YOUR-DOMAIN.com/">
-  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://ansh-2419.github.io/Astral-Studio-website-/">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <meta property="og:site_name" content="ASTRAL Studio">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="ASTRAL Studio — Addons that redefine Bedrock">
-  <meta property="og:description" content="Discover and download premium Minecraft Bedrock addons built on DoriosCore — Advance Chemistry, Utility Quest Book, Project Bee and more.">
-  <meta property="og:url" content="https://YOUR-DOMAIN.com/">
-  <meta property="og:image" content="https://YOUR-DOMAIN.com/images/og-image.jpg">
+  <meta property="og:description" content="Minecraft Bedrock addons by ASTRAL Studio: Utility Craft, Genshin X Craft and standalone addons, maps and texture packs.">
+  <meta property="og:url" content="https://ansh-2419.github.io/Astral-Studio-website-/">
+  <meta property="og:image" content="https://ansh-2419.github.io/Astral-Studio-website-/images/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="ASTRAL Studio — Addons that redefine Bedrock">
+  <meta property="og:image:alt" content="ASTRAL Studio logo with the tagline “Beyond imagination, into creation.”">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ASTRAL Studio — Addons that redefine Bedrock">
-  <meta name="twitter:description" content="Discover and download premium Minecraft Bedrock addons built on DoriosCore — Advance Chemistry, Utility Quest Book, Project Bee and more.">
-  <meta name="twitter:image" content="https://YOUR-DOMAIN.com/images/og-image.jpg">
-  <link rel="icon" href="images/Icon.webp" type="image/webp">
+  <meta name="twitter:description" content="Minecraft Bedrock addons by ASTRAL Studio: Utility Craft, Genshin X Craft and standalone addons, maps and texture packs.">
+  <meta name="twitter:image" content="https://ansh-2419.github.io/Astral-Studio-website-/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="ASTRAL Studio logo with the tagline “Beyond imagination, into creation.”">
+  <!-- SEO:END -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -81,14 +87,6 @@
     </button>
   </section>
 
-  <!-- CF Sync status bar -->
-  <div class="sync-bar">
-    <div class="sync-status syncing" id="syncStatus">
-      <span class="sync-spin">↻</span>
-      <span>Connecting to CurseForge…</span>
-    </div>
-  </div>
-
   <!-- ── SECTION 1: Coming Soon ── -->
   <div class="section-block">
     <div class="section-hdr">
@@ -104,30 +102,53 @@
     <div class="cs-wrap" id="csCard"></div>
   </div>
 
-  <!-- ── SECTION 2: Dorios ── -->
+  <!-- ── SECTION 2: Utility Craft ── -->
   <div class="section-block">
     <div class="section-hdr">
       <div class="section-hdr-left">
         <span class="section-dot" style="background:#5B6CF6;box-shadow:0 0 8px rgba(91,108,246,.7)"></span>
         <div>
-          <h2 class="section-title">Dorios Expansion</h2>
-          <p class="section-sub">Built on DoriosCore · requires the base pack</p>
+          <h2 class="section-title">Utility Craft</h2>
+          <p class="section-sub">UtilityCraft and its extensions · <a href="pages/extension.html?cat=utility-craft">see extensions</a></p>
         </div>
       </div>
-      <span class="section-count">3 addons</span>
+      <span class="section-count" id="countUC"></span>
     </div>
     <div class="strip-wrap">
       <button class="scroll-btn left" aria-label="Scroll left">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
-      <div class="strip-row" id="rowDorios"></div>
+      <div class="strip-row" id="rowUtility"></div>
       <button class="scroll-btn right" aria-label="Scroll right">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- ── SECTION 3: Standalone ── -->
+  <!-- ── SECTION 3: Genshin X Craft ── -->
+  <div class="section-block">
+    <div class="section-hdr">
+      <div class="section-hdr-left">
+        <span class="section-dot" style="background:#F59E0B;box-shadow:0 0 8px rgba(245,158,11,.7)"></span>
+        <div>
+          <h2 class="section-title">Genshin X Craft</h2>
+          <p class="section-sub">Genshin x Craft and its extensions · <a href="pages/extension.html?cat=genshin-x-craft">see extensions</a></p>
+        </div>
+      </div>
+      <span class="section-count" id="countGC"></span>
+    </div>
+    <div class="strip-wrap">
+      <button class="scroll-btn left" aria-label="Scroll left">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="strip-row" id="rowGenshin"></div>
+      <button class="scroll-btn right" aria-label="Scroll right">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: Standalone Addons ── -->
   <div class="section-block">
     <div class="section-hdr">
       <div class="section-hdr-left">
@@ -137,7 +158,7 @@
           <p class="section-sub">Works in any Bedrock world · no base pack needed</p>
         </div>
       </div>
-      <span class="section-count">4 addons</span>
+      <span class="section-count" id="countST"></span>
     </div>
     <div class="strip-wrap">
       <button class="scroll-btn left" aria-label="Scroll left">
@@ -187,6 +208,9 @@
 <div class="toast" id="toast"><span class="toast-icon"></span><span class="toast-msg"></span></div>
 
 <script src="js/data.js"></script>
+<script src="js/UC.js"></script>
+<script src="js/GC.js"></script>
+<script src="js/ST.js"></script>
 <script src="js/global.js"></script>
 <script src="js/link-icons.js"></script>
 <script src="js/addons.js"></script>

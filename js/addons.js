@@ -37,7 +37,7 @@ function renderComingSoon() {
     wrap.innerHTML =
         `<div class="cs-card">` +
             `<div class="cs-thumb">` +
-            `<img src="${window.IMG}${window.esc(a.thumb)}" alt="${window.esc(a.title)}">` +
+            `<img src="${window.esc(window.imgUrl(a.thumb))}" alt="${window.esc(a.title)}" loading="lazy" ${window.IMG_FALLBACK}>` +
             `<div class="cs-overlay"></div>` +
             `<div class="cs-sparkle s1"></div>` +
             `<div class="cs-sparkle s2"></div>` +
@@ -136,7 +136,7 @@ function addonCard(a, tagLabel, tagClass) {
         <!-- FRONT -->
         <div class="card-front">
           <div class="card-thumb">
-            <img src="${window.IMG}${window.esc(a.thumb)}" alt="${window.esc(a.title)}">
+            <img src="${window.esc(window.imgUrl(a.thumb))}" alt="${window.esc(a.title)}" loading="lazy" ${window.IMG_FALLBACK}>
             <div class="card-thumb-scan"></div>
             <span class="card-tag ${tagClass}">${tagLabel}</span>
           </div>
@@ -145,7 +145,7 @@ function addonCard(a, tagLabel, tagClass) {
           </div>
           <div class="card-footer">
             <div class="card-footer-row">
-              <img class="card-footer-logo" src="${window.IMG}${window.esc(a.thumb)}" alt="${window.esc(a.title)}">
+              <img class="card-footer-logo" src="${window.esc(window.imgUrl(a.thumb))}" alt="${window.esc(a.title)}" loading="lazy" ${window.IMG_FALLBACK}>
               <span class="card-footer-name">${window.esc(a.title)}</span>
             </div>
             <div class="card-flip-hint">
@@ -161,7 +161,7 @@ function addonCard(a, tagLabel, tagClass) {
         <div class="card-back${backClass}">
           <div class="card-back-noise"></div>
           <div class="card-back-header">
-            <img class="card-back-logo" src="${window.IMG}${window.esc(a.thumb)}" alt="${window.esc(a.title)}">
+            <img class="card-back-logo" src="${window.esc(window.imgUrl(a.thumb))}" alt="${window.esc(a.title)}" loading="lazy" ${window.IMG_FALLBACK}>
             <span class="card-tag ${tagClass}">${tagLabel}</span>
             <h3>${window.esc(a.title)}</h3>
             ${a.shortNote ? `<p class="card-back-note">${window.esc(a.shortNote)}</p>` : ''}
@@ -198,40 +198,23 @@ function wireScrollBtns() {
 }
 /* ── Init ── */
 document.addEventListener('DOMContentLoaded', () => {
+    const uc = window.ASTRAL_UC, gc = window.ASTRAL_GC, st = window.ASTRAL_ST;
+    /* The main addon comes first and gets a "Main addon" tag */
+    const family = (cat, tag, cls) => {
+        const el = document.getElementById(cat.row);
+        if (!el) return 0;
+        el.innerHTML = addonCard(cat.data.root, 'Main addon', cls) +
+            cat.data.extensions.map(a => addonCard(a, a.community ? 'Community' : tag, cls)).join('');
+        return 1 + cat.data.extensions.length;
+    };
+    const setCount = (id, n) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = n + (n === 1 ? ' addon' : ' addons');
+    };
     renderComingSoon();
-    renderStrip('rowDorios', window.DATA.dorios, 'Dorios', 'tag-dorios');
-    renderStrip('rowStandalone', window.DATA.standalone, 'Standalone', 'tag-standalone');
+    setCount('countUC', family({ row: 'rowUtility', data: uc }, 'Utility Craft', 'tag-dorios'));
+    setCount('countGC', family({ row: 'rowGenshin', data: gc }, 'Genshin X Craft', 'tag-genshin'));
+    renderStrip('rowStandalone', st, 'Standalone', 'tag-standalone');
+    setCount('countST', st.length);
     wireScrollBtns();
 });
-/* ── Hero background video toggle ── */
-(function () {
-  const video = document.getElementById('heroVideo');
-  const btn   = document.getElementById('heroVideoToggle');
-  if (!video || !btn) return;
-
-  const setPausedUI = (paused) => {
-    btn.classList.toggle('is-paused', paused);
-    btn.setAttribute('aria-pressed', String(paused));
-    btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
-  };
-
-  btn.addEventListener('click', () => {
-    if (video.paused) {
-      video.play().catch(() => {});   // ignore autoplay rejections
-      setPausedUI(false);
-    } else {
-      video.pause();
-      setPausedUI(true);
-    }
-  });
-
-  // Sync UI if the browser pauses the video on its own
-  video.addEventListener('pause', () => setPausedUI(true));
-  video.addEventListener('play',  () => setPausedUI(false));
-
-  // Respect reduced-motion preference
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    video.pause();
-    setPausedUI(true);
-  }
-})();

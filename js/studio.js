@@ -1,17 +1,17 @@
 'use strict';
 
-async function loadStudioStats() {
-  const all = [...DATA.dorios, ...DATA.standard];
-  let total = 0;
-  for (const a of all) {
-    if (!a.cfSlug) continue;
-    const n = await fetchCFDownloads(a.cfSlug);
-    if (n) total += n;
-  }
-  if (total > 0) {
-    const el = document.getElementById('totalDlStat');
-    if (el) el.textContent = formatDL(total);
-  }
+/* ASTRAL's own addons: everything except Dorios' UtilityCraft and community packs */
+function loadStudioStats() {
+  const own = [
+    ...ASTRAL_UC.extensions,
+    ASTRAL_GC.root, ...ASTRAL_GC.extensions,
+    ...ASTRAL_ST,
+  ].filter((a) => !a.community);
+  const total = own.reduce((sum, a) => sum + (a.downloads || 0), 0);
+  const published = own.filter((a) => a.cfUrl || a.mcpdlUrl || (a.links || []).length).length;
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('totalDlStat', formatDL(total));
+  set('publishedStat', published);
 }
 
 function handleUpload() {

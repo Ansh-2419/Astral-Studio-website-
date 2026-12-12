@@ -25,12 +25,18 @@ window.shuffle = (arr) => {
     }
     return a;
 };
+/* ── Images: a file in /images/  OR a full https:// link ── */
+window.imgUrl = (thumb) => /^(https?:)?\/\//i.test(String(thumb || '')) ? String(thumb) : window.IMG + String(thumb || '');
+/* If a 256px CurseForge avatar is missing, fall back to the 64px one. */
+window.IMG_FALLBACK = "onerror=\"this.onerror=null;this.src=this.src.replace('/256/256/','/64/64/')\"";
 /* ── CurseForge download sync (cfwidget, no key needed) ── */
 const CF_CACHE_TTL = 60 * 60 * 1000; // 1 hour
-window.fetchCFDownloads = async (cfSlug) => {
-    if (!cfSlug)
+/* Takes the project's CurseForge page URL; works for addons, texture packs and maps. */
+window.fetchCFDownloads = async (cfUrl) => {
+    const m = /curseforge\.com\/(minecraft-bedrock\/[a-z-]+\/[a-z0-9-]+)/i.exec(cfUrl || '');
+    if (!m)
         return null;
-    const key = 'cf_dl_' + cfSlug;
+    const key = 'cf_dl_' + m[1];
     try {
         const cached = localStorage.getItem(key);
         if (cached) {
@@ -38,13 +44,17 @@ window.fetchCFDownloads = async (cfSlug) => {
             if (Date.now() - ts < CF_CACHE_TTL)
                 return count;
         }
-        const r = await fetch('https://api.cfwidget.com/minecraft-bedrock/addons/' + cfSlug);
+    }
+    catch { /* storage blocked — just fetch */ }
+    try {
+        const r = await fetch('https://api.cfwidget.com/' + m[1]);
         if (!r.ok)
             return null;
         const d = await r.json();
         const count = d.downloads?.total ?? null;
         if (count != null) {
-            localStorage.setItem(key, JSON.stringify({ ts: Date.now(), count }));
+            try { localStorage.setItem(key, JSON.stringify({ ts: Date.now(), count })); }
+            catch { /* ignore */ }
         }
         return count;
     }

@@ -73,6 +73,7 @@
 }
 .section-sub { font-size: .76rem; color: var(--text-muted); margin-top: 2px; }
 .section-count {
+  white-space: nowrap; flex-shrink: 0;
   font-size: .73rem; font-weight: 700; color: var(--text-muted);
   padding: 3px 10px; border-radius: var(--radius-pill);
   border: 1px solid var(--border); letter-spacing: .4px;
@@ -246,7 +247,7 @@
   overflow: hidden; position: relative; flex-shrink: 0;
   background: var(--bg-surface);
 }
-.card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.card-thumb img { width: 100%; height: 100%; object-fit: contain; }
 
 /* Scan lines */
 .card-thumb-scan {
@@ -272,6 +273,8 @@
   backdrop-filter: blur(8px);
 }
 .tag-dorios     { background: rgba(91,108,246,.82); color:#fff; box-shadow:0 0 10px rgba(91,108,246,.5); }
+.tag-genshin    { background: rgba(217,119,6,.85);  color:#fff; box-shadow:0 0 10px rgba(245,158,11,.45); }
+.section-sub a  { color: var(--indigo-light); }
 .tag-standalone { background: rgba(6,182,212,.78);  color:#fff; box-shadow:0 0 10px rgba(6,182,212,.4); }
 
 /* Card body — front (description area) */
@@ -281,7 +284,7 @@
 }
 .card-desc {
   font-size: .79rem; color: var(--text-secondary);
-  line-height: 1.6; flex: 1;
+  line-height: 1.6; flex: 0 0 auto;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
