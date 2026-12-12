@@ -28,6 +28,30 @@
      You can also override a built-in type:  { type: 'discord', url: '…', label: 'Join our server', color: '#7289DA' }
    ───────────────────────────────────────────────────────────────────────── */
 window.DATA = {
+
+    // ─────────────────────────────────────────────────────────────────
+    // CATALOG (pages/extension.html) — categories + per-addon sort data
+    //   categories ... the category chips. Add an entry to add a category.
+    //   catalog ...... one entry per addon shown on the Extension page:
+    //       category  id of a category above
+    //       rank      "Recommended" order (1 = first). Lower = higher.
+    //       downloads fallback number; live CurseForge count replaces it when available
+    //       likes     number of likes (edit by hand)
+    //       cfSlug    CurseForge slug used for the live download count (optional)
+    // ─────────────────────────────────────────────────────────────────
+    categories: [
+        { id: 'utility-craft', label: 'Utility Craft' },
+        { id: 'genshin-x-craft', label: 'Genshin X Craft' },
+    ],
+    catalog: [
+        { id: 'advance-chemistry', category: 'utility-craft', rank: 1, downloads: 0, likes: 0, cfSlug: 'advance-chemistry' },
+        { id: 'utility-quest-book', category: 'utility-craft', rank: 2, downloads: 0, likes: 0, cfSlug: 'utility-questbook' },
+        { id: 'project-bee', category: 'utility-craft', rank: 3, downloads: 0, likes: 0, cfSlug: 'utilitycraft-project-bee' },
+        { id: 'custom-quest-book', category: 'utility-craft', rank: 4, downloads: 0, likes: 0, cfSlug: 'custom-questbook' },
+        { id: 'quick-action', category: 'utility-craft', rank: 5, downloads: 0, likes: 0 },
+        { id: 'beast-trophy', category: 'utility-craft', rank: 6, downloads: 0, likes: 0 },
+        { id: 'answer-to-extinction', category: 'utility-craft', rank: 7, downloads: 0, likes: 0 },
+    ],
     comingSoon: [
         {
             id: 'limitless-power',
@@ -93,6 +117,24 @@ window.DATA = {
             cfUrl: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/quick-actions-anas',
             mcpdlUrl: 'https://mcpedl.com',
         },
+        {
+            id: 'beast-trophy',
+            title: 'Beast Trophies',
+            desc: 'Collect a decorative trophy of 89 vanilla mobs. Trophies drop on kills, come in slab form, and play mob sounds with redstone.',
+            thumb: 'addon-beast-trophy.jpg',
+            shortNote: '89 mob trophies + slabs · 20% drop chance (10% bosses) · redstone sounds. Standalone, no dependencies.',
+            cfUrl: null,   // 👈 paste the CurseForge link here
+            mcpdlUrl: null,
+        },
+        {
+            id: 'answer-to-extinction',
+            title: 'Answer to Extinction',
+            desc: 'Collect DNA, splice it in the Gene Bench and revive the Dodo, Dire Wolf, Smilodon, Velociraptor and the Mammoth boss.',
+            thumb: 'addon-answer-to-extinction.jpg',
+            shortNote: '7 revivable creatures, taming & riding, and a 3-phase Mammoth boss. Standalone, no dependencies.',
+            cfUrl: 'https://www.curseforge.com/minecraft-bedrock/addons/answer-to-extinction',   // 👈 paste the CurseForge link here
+            mcpdlUrl: 'https://mcpedl.com/answer-to-extinction/',
+        },
     ],
     // ─────────────────────────────────────────────────────────────────
     // TEAM — one entry = one card on pages/team.html. Add / remove / edit freely.
@@ -123,7 +165,7 @@ window.DATA = {
             bg: "../images/team/anas_dev_banner.webp",    // e.g. "images/team/dev-ansh-bg.jpg"
             initials: "DA",
             color: "#5B6CF6",
-            downloadsFallback: 4200,
+            downloadsFallback: 5700,
         },
         {
             name: "Dev_Ansh",
@@ -135,7 +177,7 @@ window.DATA = {
             initials: "DA",
             color: "#5B6CF6",
             buttonText: "CurseForge Profile",
-            downloadsFallback: 5600,
+            downloadsFallback: 5700,
         },
         {
             name: "MasterAatib",
@@ -148,7 +190,7 @@ window.DATA = {
             color: "#5B6CF6",
             buttonUrl:"https://masteraatib.github.io/strawberry-productions/",
             buttonText: "SPHQ Website",
-            downloadsFallback: 234400,
+            downloadsFallback: 235200,
         },
         // ... other members
     ],

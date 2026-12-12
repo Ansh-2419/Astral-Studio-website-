@@ -4,6 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ASTRAL Studio — Extension</title>
+  <meta name="description" content="Browse Utility Craft and Genshin X Craft addons and extensions. Sort by recommended, A–Z, most downloaded or most liked.">
+  <meta name="theme-color" content="#5B6CF6">
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/pages/extension.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ASTRAL Studio">
+  <meta property="og:title" content="Dorios Extension — Modular Addons for DoriosCore">
+  <meta property="og:description" content="Browse Utility Craft and Genshin X Craft addons and extensions. Sort by recommended, A–Z, most downloaded or most liked.">
+  <meta property="og:url" content="https://YOUR-DOMAIN.com/pages/extension.html">
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ASTRAL Studio — Addons that redefine Bedrock">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dorios Extension — Modular Addons for DoriosCore">
+  <meta name="twitter:description" content="Browse Utility Craft and Genshin X Craft addons and extensions. Sort by recommended, A–Z, most downloaded or most liked.">
+  <meta name="twitter:image" content="https://YOUR-DOMAIN.com/images/og-image.jpg">
   <link rel="icon" href="../images/Icon.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +67,23 @@
       <div class="ext-complete-inner" id="completeCard"></div>
     </div>
   </div>
+
+  <!-- Addon catalog: category + sort -->
+  <section class="cat-wrap" aria-label="Browse addons">
+    <div class="cat-toolbar">
+      <div class="cat-chips" id="catChips" role="tablist" aria-label="Category"></div>
+      <label class="cat-sort">
+        <span>Sort by</span>
+        <select id="catSort" aria-label="Sort addons">
+          <option value="recommended">Recommended</option>
+          <option value="az">A – Z</option>
+          <option value="downloads">Most downloaded</option>
+          <option value="likes">Most liked</option>
+        </select>
+      </label>
+    </div>
+    <div class="cat-grid" id="catGrid" aria-live="polite"></div>
+  </section>
 
   <!-- Extension tabs -->
   <div class="ext-tabs-wrap">

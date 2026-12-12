@@ -11,7 +11,7 @@ const ICONS = {
 function renderTabs() {
   const nav = document.getElementById('extTabNav');
   const body = document.getElementById('extTabBody');
-  const exts = DATA.extensions.list;
+  const exts = (DATA.extensions && DATA.extensions.list) || [];
   if (!nav || !body) return;
 
   nav.innerHTML = exts.map((e, i) => `
@@ -22,10 +22,11 @@ function renderTabs() {
     </button>
   `).join('');
 
-  renderTabContent(exts[activeTab]);
+  if (exts[activeTab]) renderTabContent(exts[activeTab]);
 }
 
 function switchTab(i) {
+  if (!DATA.extensions) return;
   activeTab = i;
   document.querySelectorAll('.ext-tab-btn').forEach((b, idx) =>
     b.classList.toggle('active', idx === i));
@@ -86,15 +87,15 @@ function renderTabContent(e) {
 }
 
 function renderCompleteCard() {
-  const c = DATA.extensions.complete;
+  const c = DATA.extensions && DATA.extensions.complete;
   const el = document.getElementById('completeCard');
-  if (!el) return;
+  if (!el || !c) return;
   el.innerHTML = `
     <div class="complete-badge">Complete</div>
     <h3>${esc(c.name)}</h3>
     <p>${esc(c.desc)}</p>
     <div class="complete-features">
-      ${DATA.extensions.list.map(e => `
+      ${((DATA.extensions && DATA.extensions.list) || []).map(e => `
         <span class="complete-feat">
           ${ICONS[e.icon] || ''}
           ${esc(e.title)}
@@ -109,7 +110,99 @@ function renderCompleteCard() {
     </div>`;
 }
 
+
+/* ── Addon catalog: category + sort ── */
+const catState = { category: 'all', sort: 'recommended', dl: {} };
+
+function catItems() {
+  const all = [...DATA.dorios, ...DATA.standalone, ...DATA.comingSoon.map(c => ({ ...c, soon: true }))];
+  return (DATA.catalog || []).map(m => {
+    const a = all.find(x => x.id === m.id);
+    return a ? { ...a, ...m } : null;
+  }).filter(Boolean);
+}
+
+function catDownloads(it) {
+  const live = catState.dl[it.id];
+  return live != null ? live : (it.downloads || 0);
+}
+
+function sortCat(list) {
+  const out = [...list];
+  const by = {
+    recommended: (a, b) => (a.rank ?? 999) - (b.rank ?? 999),
+    az:          (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base' }),
+    downloads:   (a, b) => catDownloads(b) - catDownloads(a) || a.title.localeCompare(b.title),
+    likes:       (a, b) => (b.likes || 0) - (a.likes || 0) || a.title.localeCompare(b.title),
+  };
+  return out.sort(by[catState.sort] || by.recommended);
+}
+
+function renderCatChips() {
+  const el = document.getElementById('catChips');
+  if (!el) return;
+  const items = catItems();
+  const cats = [{ id: 'all', label: 'All' }, ...(DATA.categories || [])];
+  el.innerHTML = cats.map(c => {
+    const n = c.id === 'all' ? items.length : items.filter(i => i.category === c.id).length;
+    return `<button type="button" role="tab" class="cat-chip${c.id === catState.category ? ' active' : ''}"
+      aria-selected="${c.id === catState.category}" data-cat="${esc(c.id)}">${esc(c.label)}<span class="cat-chip-n">${n}</span></button>`;
+  }).join('');
+  el.querySelectorAll('.cat-chip').forEach(b => b.addEventListener('click', () => {
+    catState.category = b.dataset.cat;
+    renderCatChips(); renderCatGrid();
+  }));
+}
+
+function renderCatGrid() {
+  const el = document.getElementById('catGrid');
+  if (!el) return;
+  let list = catItems();
+  if (catState.category !== 'all') list = list.filter(i => i.category === catState.category);
+  list = sortCat(list);
+  if (!list.length) {
+    const c = (DATA.categories || []).find(x => x.id === catState.category);
+    el.innerHTML = `<div class="cat-empty">No addons in <strong>${esc(c ? c.label : 'this category')}</strong> yet — check back soon.</div>`;
+    return;
+  }
+  el.innerHTML = list.map(it => {
+    const cat = (DATA.categories || []).find(x => x.id === it.category);
+    const dl = catDownloads(it);
+    const href = (typeof it.cfUrl === 'string' && /^https?:\/\//i.test(it.cfUrl)) ? it.cfUrl : '';
+    return `
+    <article class="cat-card">
+      <img class="cat-thumb" src="${IMG}${esc(it.thumb)}" alt="" loading="lazy">
+      <div class="cat-body">
+        <span class="cat-tag">${esc(cat ? cat.label : '')}</span>
+        <h4>${esc(it.title)}</h4>
+        <p>${esc(it.shortNote || it.desc)}</p>
+        <div class="cat-stats">
+          <span title="Downloads">⬇ ${dl ? esc(formatDL(dl)) : '—'}</span>
+          <span title="Likes">♥ ${esc(formatDL(it.likes || 0) || '0')}</span>
+        </div>
+        ${href ? `<a class="cat-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Get on CurseForge</a>` : `<span class="cat-link disabled">Link coming soon</span>`}
+      </div>
+    </article>`;
+  }).join('');
+}
+
+async function loadCatDownloads() {
+  if (typeof fetchCFDownloads !== 'function') return;
+  await Promise.all(catItems().filter(i => i.cfSlug).map(async i => {
+    const n = await fetchCFDownloads(i.cfSlug);
+    if (n != null) catState.dl[i.id] = n;
+  }));
+  renderCatGrid();
+}
+
+function initCatalog() {
+  const sel = document.getElementById('catSort');
+  if (sel) sel.addEventListener('change', () => { catState.sort = sel.value; renderCatGrid(); });
+  renderCatChips(); renderCatGrid(); loadCatDownloads();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initCatalog();
   renderCompleteCard();
   renderTabs();
 });
