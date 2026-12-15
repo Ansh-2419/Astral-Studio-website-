@@ -1,7 +1,7 @@
 /* =====================================================================
    GC.js — GENSHIN X CRAFT  (edit this file by hand)
    ---------------------------------------------------------------------
-   Used by: the Extensions page, the Addons (home) page and the Wiki.
+   Used by: the Extensions, Home and Studio pages and the Wiki.
    Same fields as UC.js (the field list is explained at the top of that file).
 
    Numbers last checked: 12 Dec 2026.
@@ -20,6 +20,7 @@ window.ASTRAL_GC = {
 
     root: {
         id: 'genshin-x-craft',
+        type: 'addon',
         title: 'Genshin x Craft V2',
         desc: 'Genshin Impact weapons, outfits, mobs and companions in Minecraft Bedrock.',
         by: 'MasterAatib',
@@ -36,6 +37,7 @@ window.ASTRAL_GC = {
     extensions: [
         {
             id: 'wind-glider',
+            type: 'addon',
             title: 'Genshin Impact Wind Glider Elytra Pack',
             desc: 'Genshin Impact wind glider textures for Minecraft Bedrock.',
             community: true,
@@ -47,6 +49,7 @@ window.ASTRAL_GC = {
         },
         {
             id: 'baron-bunny',
+            type: 'addon',
             title: 'Baron Impact',
             desc: 'Adds Genshin Impact features to Bedrock, starting with the explosive Baron Bunny puppet.',
             by: 'Indobean',

@@ -195,17 +195,6 @@
   video.addEventListener('pause', toggleUI);
   toggle.addEventListener('click', () => (video.paused ? video.play().catch(() => {}) : video.pause()));
 
-  /* ── live CurseForge numbers (only ever raises the saved number) ── */
-  async function refreshDownloads() {
-    const items = CATS.flatMap((c) => [c.root, ...c.extensions]);
-    let changed = false;
-    await Promise.all(items.map(async (a) => {
-      const n = await fetchCFDownloads(a.cfUrl);
-      if (n != null && n > (a.downloads || 0)) { a.downloads = n; changed = true; }
-    }));
-    if (changed) renderGrid();
-  }
-
   /* ── events ── */
   $('xtChips').addEventListener('click', (e) => {
     const b = e.target.closest('[data-cat]');
@@ -229,5 +218,4 @@
   });
 
   renderChips(); renderSort(); renderBanner(); renderGrid();
-  refreshDownloads();
 })();

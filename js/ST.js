@@ -1,10 +1,11 @@
 /* =====================================================================
    ST.js — STANDALONE projects  (edit this file by hand)
    ---------------------------------------------------------------------
-   Used by: the Addons (home) page and the Wiki.
+   Used by: the Home page, the Studio page and the Wiki.
    Standalone projects are NOT shown on the Extensions page.
    Same fields as UC.js (the field list is explained at the top of that file).
-   The order here is the order on the home page.
+   Home and Studio only list a project when its "by" names MasterAatib,
+   Dev_Ansh or AnshBeingReal.
 
    Numbers last checked: 12 Dec 2026.
    ===================================================================== */
@@ -14,6 +15,7 @@ window.ASTRAL_ST = [
 
     {
         id: 'answer-to-extinction',
+        type: 'addon',
         title: 'Answer to Extinction',
         desc: 'Use the DNA of today\'s mobs to revive the Dodo, Dire Wolf, Smilodon and more.',
         shortNote: 'Revivable creatures, taming, riding and a Mammoth boss. No base pack needed.',
@@ -30,6 +32,7 @@ window.ASTRAL_ST = [
 
     {
         id: 'elemental-spin-tops',
+        type: 'addon',
         title: 'Elemental Spin Tops (Anime)',
         desc: 'Collect seven elemental spin tops and battle three boss Beyblades.',
         by: 'MasterAatib',
@@ -42,6 +45,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'tournament-of-power-rp',
+        type: 'resource',
         title: 'Tournament of Power RP',
         desc: 'Dragon Ball Super inspired menus and loading screens.',
         by: 'MasterAatib',
@@ -54,6 +58,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'tournament-of-power',
+        type: 'world',
         title: 'Tournament of Power [DBS]',
         desc: 'A Dragon Ball inspired battle royale map.',
         by: 'MasterAatib',
@@ -66,6 +71,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'starter-house',
+        type: 'world',
         title: 'Starter Houses (all biomes)',
         desc: 'Get a ready-made house on your first day.',
         by: 'MasterAatib',
@@ -78,6 +84,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'player-like-npc',
+        type: 'resource',
         title: 'Player like NPC',
         desc: 'Makes the default NPC look like a human player standing still.',
         by: 'MasterAatib',
@@ -90,6 +97,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'cold-wheels',
+        type: 'addon',
         title: 'Cold Wheels',
         desc: 'Low-lag cars with no friction or heat, made for low-end devices.',
         by: 'MasterAatib',
@@ -102,6 +110,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'time-machine',
+        type: 'addon',
         title: 'Time Machine',
         desc: 'Use the Time Watch to travel to four timelines.',
         by: 'MasterAatib',
@@ -114,6 +123,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'tybw-rp',
+        type: 'resource',
         title: 'TYBW RP',
         desc: 'An advanced UI based on Bleach: Thousand-Year Blood War.',
         by: 'MasterAatib',
@@ -126,6 +136,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'beyblade-classic',
+        type: 'addon',
         title: 'Beyblade Classic',
         desc: 'Classic Beyblades: browse every team and compare power levels.',
         by: 'MasterAatib',
@@ -140,6 +151,7 @@ window.ASTRAL_ST = [
 
     {
         id: 'quick-action',
+        type: 'resource',
         title: 'Quick Actions',
         desc: 'One-tap quick move for containers and a fast craft button.',
         shortNote: 'Works with Project Chest, Better Containers and UtilityCraft Digital Storage.',
@@ -152,6 +164,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'gravitech',
+        type: 'addon',
         title: 'GraviTech: Matter Manipulator',
         desc: 'A gravity tool that grabs, carries and throws mobs, blocks and containers.',
         by: 'AnshBeingReal',
@@ -162,6 +175,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'terraview',
+        type: 'addon',
         title: 'TerraView',
         desc: 'Live minimap, waypoints, deathpoints and an entity radar.',
         by: 'AnshBeingReal',
@@ -173,6 +187,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'custom-quest-book',
+        type: 'addon',
         title: 'Custom Questbook',
         desc: 'Build your own quest maps with chapters, rewards and an in-game editor.',
         shortNote: 'No dependencies. Includes an in-game quest editor.',
@@ -185,6 +200,7 @@ window.ASTRAL_ST = [
     },
     {
         id: 'way-finder',
+        type: 'addon',
         title: 'Way Finder',
         desc: 'Two compasses for finding biomes and structures, with achievements still on.',
         by: 'AnshBeingReal',
@@ -199,6 +215,7 @@ window.ASTRAL_ST = [
 
     {
         id: 'beast-trophy',
+        type: 'addon',
         title: 'Beast Trophies',
         desc: 'Collect trophies of 89 vanilla mobs that play mob sounds with redstone.',
         shortNote: '89 mob trophies plus slabs. No base pack needed.',

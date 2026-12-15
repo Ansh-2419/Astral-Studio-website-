@@ -51,7 +51,7 @@ window.DATA = {
     //   desc ............ the developer's description
     //   cfUsername ...... CurseForge username, i.e. the part in
     //                     curseforge.com/members/<THIS>/projects
-    //                     (the total downloads are looked up from it automatically)
+    //   totalDownloads .. the "Total Downloads" number on the card. Plain number, type it by hand.
     //   pfp ............. PROFILE PICTURE. "images/team/yourfile.png"  or a full https:// link.
     //                     Leave "" to show the initials circle instead.
     //   bg .............. BACKGROUND IMAGE of the card (fades into dark at the bottom).
@@ -60,7 +60,6 @@ window.DATA = {
     //   buttonText ...... text on the pill button (optional, default "CurseForge Profile")
     //   buttonUrl ....... where the button goes (optional, default = their CurseForge profile)
     //   extraLinks ...... small links under the button: [{ text: "MCPEDL", url: "https://…" }]
-    //   downloadsFallback  last-resort number, shown only if data/downloads.json can't be loaded
     //
     // Image paths start from the site's root folder — drop files into /images/team/.
     // ─────────────────────────────────────────────────────────────────
@@ -75,7 +74,7 @@ window.DATA = {
             bg: "../images/team/anas_dev_banner.webp",    // e.g. "images/team/dev-ansh-bg.jpg"
             initials: "DA",
             color: "#5B6CF6",
-            downloadsFallback: 5700,
+            totalDownloads: 5700,
         },
         {
             name: "Dev_Ansh",
@@ -88,7 +87,7 @@ window.DATA = {
             initials: "DA",
             color: "#5B6CF6",
             buttonText: "CurseForge Profile",
-            downloadsFallback: 5700,
+            totalDownloads: 5700,
         },
         {
             name: "MasterAatib",
@@ -103,7 +102,7 @@ window.DATA = {
             color: "#5B6CF6",
             buttonUrl:"https://masteraatib.github.io/strawberry-productions/",
             buttonText: "SPHQ Website",
-            downloadsFallback: 235200,
+            totalDownloads: 235200,
         },
         // ... other members
     ],

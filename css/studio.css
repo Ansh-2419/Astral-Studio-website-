@@ -102,44 +102,6 @@
 }
 .studio-section-title svg { color: var(--indigo-light); }
 
-/* ── Upload box ── */
-.studio-upload-box {
-  position: relative; overflow: hidden;
-  border: 2px dashed rgba(91,108,246,0.3); border-radius: var(--radius-card);
-  padding: 44px 32px; text-align: center; cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
-  /* Moving diagonal texture */
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent, transparent 8px,
-    rgba(91,108,246,0.025) 8px, rgba(91,108,246,0.025) 9px
-  );
-  background-size: 13px 13px;
-  animation: diag-march 20s linear infinite;
-}
-@keyframes diag-march { to { background-position: 100px 0; } }
-
-.studio-upload-box:hover {
-  border-color: var(--indigo); background-color: rgba(91,108,246,0.04);
-}
-
-.upload-icon {
-  display: flex; justify-content: center; margin-bottom: 16px;
-}
-.upload-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
-.upload-sub { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px; }
-.upload-browse { color: var(--indigo-light); cursor: pointer; font-weight: 600; }
-.upload-browse:hover { text-decoration: underline; }
-.upload-formats { display: flex; justify-content: center; gap: 8px; }
-.upload-fmt {
-  padding: 2px 10px; border-radius: var(--radius-pill);
-  background: rgba(91,108,246,0.1); border: 1px solid rgba(91,108,246,0.2);
-  font-size: 0.72rem; font-weight: 600; color: var(--indigo-light);
-  font-family: 'JetBrains Mono', monospace;
-}
-
-.studio-note { font-size: 0.77rem; color: var(--text-muted); margin-top: 10px; }
-
 /* ── CurseForge links ── */
 .studio-cf-links { display: flex; gap: 12px; flex-wrap: wrap; }
 .studio-cf-btn {
@@ -153,12 +115,6 @@
 .studio-cf-btn:hover {
   background: rgba(248,115,22,0.15); border-color: var(--cf-orange);
   transform: translateY(-1px); box-shadow: 0 6px 18px rgba(248,115,22,0.18);
-}
-
-/* ── Empty state ── */
-.studio-empty {
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
-  padding: 36px; color: var(--text-muted); text-align: center; font-size: 0.84rem;
 }
 
 /* ── Responsive ── */

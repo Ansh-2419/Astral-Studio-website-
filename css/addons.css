@@ -1,6 +1,6 @@
 /* ================================
    addons.css — ASTRAL Studio
-   Flip cards, 3 strips, no version/dl
+   Flip cards: home grid and Studio rows
    ================================ */
 
 /* ── Hero ── */
@@ -160,6 +160,7 @@
   overflow-x: auto; scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   padding: 8px 36px 24px;
+  scroll-padding: 0 36px;   /* keeps the snapped card off the screen edge */
   scrollbar-width: none;
 }
 .strip-row::-webkit-scrollbar { display: none; }
@@ -272,10 +273,9 @@
   font-size: .63rem; font-weight: 800; letter-spacing: .5px;
   backdrop-filter: blur(8px);
 }
-.tag-dorios     { background: rgba(91,108,246,.82); color:#fff; box-shadow:0 0 10px rgba(91,108,246,.5); }
-.tag-genshin    { background: rgba(217,119,6,.85);  color:#fff; box-shadow:0 0 10px rgba(245,158,11,.45); }
-.section-sub a  { color: var(--indigo-light); }
-.tag-standalone { background: rgba(6,182,212,.78);  color:#fff; box-shadow:0 0 10px rgba(6,182,212,.4); }
+.tag-addon      { background: rgba(91,108,246,.82); color:#fff; box-shadow:0 0 10px rgba(91,108,246,.5); }
+.tag-world      { background: rgba(217,119,6,.85);  color:#fff; box-shadow:0 0 10px rgba(245,158,11,.45); }
+.tag-resource   { background: rgba(6,182,212,.78);  color:#fff; box-shadow:0 0 10px rgba(6,182,212,.4); }
 
 /* Card body — front (description area) */
 .card-body {
@@ -318,6 +318,14 @@
   line-height: 1.2;
   letter-spacing: -.2px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Downloads and stars */
+.card-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.card-stats:empty { display: none; }
+.card-stats span {
+  padding: 2px 9px; border-radius: 8px; font-size: .72rem; font-weight: 600;
+  background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.08); white-space: nowrap;
 }
 
 /* Flip hint */
@@ -545,11 +553,69 @@
 @media (max-width: 768px) {
   .hero            { padding: 50px 20px 44px; }
   .section-hdr     { padding: 0 20px; }
-  .strip-row       { padding: 6px 20px 18px; gap: 14px; }
+  .strip-row       { padding: 6px 20px 18px; scroll-padding: 0 20px; gap: 14px; }
+  .sortbar, .card-grid { padding-left: 20px; padding-right: 20px; }
   .cs-wrap         { padding: 0 20px; }
   .card-flip-wrap  { flex: 0 0 258px; height: 400px; }
   .cs-card         { grid-template-columns: 1fr; }
   .cs-thumb        { height: 180px; }
   .cs-body         { padding: 22px 20px; gap: 10px; }
   .cs-body h2      { font-size: 1.3rem; }
+}
+
+/* ══════════════════════════════
+   HOME GRID — 2 per row on phones, 3 on tablets, 4 on PC
+   ══════════════════════════════ */
+.scroll-btn[hidden] { display: none; }
+.home-wrap { max-width: 1280px; margin-left: auto; margin-right: auto; }
+
+.sortbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 0 36px; margin-bottom: 16px; }
+.sort-label { font-size: .75rem; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--text-secondary); }
+.seg {
+  display: flex; gap: 2px; padding: 4px; max-width: 100%;
+  background: #151a2b; border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
+}
+.seg button {
+  padding: 7px 14px; border: 0; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  background: none; color: var(--text-primary); font: 600 .8rem 'Inter', sans-serif;
+}
+.seg button.active { background: var(--grad-indigo); color: #fff; }
+
+.card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0 36px 8px; }
+.card-grid .card-flip-wrap { flex: none; min-width: 0; height: 388px; }
+@media (min-width: 720px)  { .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Narrow cards: two per row on a phone */
+@media (max-width: 599px) {
+  .sortbar, .card-grid { padding-left: 12px; padding-right: 12px; }
+  .seg { width: 100%; }
+  .seg button { flex: 1 0 auto; padding: 7px 4px; font-size: .72rem; }
+  .card-grid { gap: 10px; }
+  .card-grid .card-flip-wrap { height: 300px; }
+  .card-grid .card-tag { top: 6px; right: 6px; padding: 2px 7px; font-size: .55rem; }
+  .card-grid .card-body { padding: 8px 9px 4px; }
+  .card-grid .card-desc { font-size: .7rem; line-height: 1.5; }
+  .card-grid .card-footer { padding: 8px 9px 9px; gap: 6px; }
+  .card-grid .card-footer-logo { display: none; }
+  .card-grid .card-footer-name {
+    font-size: .8rem; line-height: 1.25; white-space: normal;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  .card-grid .card-stats { gap: 4px; }
+  .card-grid .card-stats span { padding: 2px 6px; font-size: .66rem; }
+  .card-grid .card-flip-hint, .card-grid .card-back-hint { font-size: .6rem; }
+
+  .card-grid .card-back { padding: 12px 8px 10px; }
+  .card-grid .card-back .card-back-header { gap: 4px; padding-bottom: 8px; }
+  .card-grid .card-back .card-back-logo { width: 38px; height: 38px; border-radius: 9px; margin: 0; }
+  .card-grid .card-back-header h3 { font-size: .78rem; }
+  .card-grid .card-back .card-back-note { display: none; }
+  .card-grid .card-back-links { gap: 8px; }
+  .card-grid .back-main { gap: 6px; }
+  .card-grid .card-back .back-link { min-width: 0; padding: 8px 2px; gap: 5px; }
+  .card-grid .card-back .back-platform-icon { width: 34px; height: 34px; border-radius: 9px; }
+  .card-grid .card-back .back-platform-icon svg { width: 24px; height: 24px; }
+  .card-grid .card-back .back-platform-name { font-size: .56rem; letter-spacing: 0; }
+  .card-grid .back-square { width: 36px; height: 36px; flex-basis: 36px; }
 }

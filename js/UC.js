@@ -1,7 +1,7 @@
 /* =====================================================================
    UC.js — UTILITY CRAFT  (edit this file by hand)
    ---------------------------------------------------------------------
-   Used by: the Extensions page, the Addons (home) page and the Wiki.
+   Used by: the Extensions, Home and Studio pages and the Wiki.
 
    banner      the video + title at the top of the Extensions page
    root        the MAIN addon (shown big). There is only one.
@@ -9,16 +9,19 @@
 
    FIELDS
      id         unique, lowercase, no spaces
+     type       'addon', 'world' or 'resource'  (which Studio row it sits in)
      title      name on the card
      desc       short text on the card
      shortNote  text on the back of the card on the home page (optional)
-     by         creator name (optional)
+     by         creator name. Home and Studio only list projects by
+                MasterAatib, Dev_Ansh or AnshBeingReal
      thumb      file inside /images/  OR a full https:// link
      cfUrl      CurseForge page   (null = no button)
      mcpdlUrl   MCPEDL page       (null = no button)
      links      extra buttons, e.g. [{ type: 'website', url: 'https://…' }]
      downloads  plain number, e.g. 11740 is shown as 11.7K
-     likes      plain number
+     likes      stars 🌟, plain number
+                (both are shown exactly as typed here; nothing updates them for you)
      community  true = made by someone outside ASTRAL (card says "Community")
 
    Numbers last checked: 12 Dec 2026.
@@ -37,6 +40,7 @@ window.ASTRAL_UC = {
 
     root: {
         id: 'utilitycraft',
+        type: 'addon',
         title: 'UtilityCraft',
         desc: 'The base automation pack: machines, generators, spawners, bonsais and fluid systems. Install it before the extensions below.',
         by: 'Dorios Studios',
@@ -50,6 +54,7 @@ window.ASTRAL_UC = {
     extensions: [
         {
             id: 'advance-chemistry',
+            type: 'addon',
             title: 'Advanced Chemistry',
             desc: 'Refineries, cracking towers and a renewable fuel chain from crops to diesel and petrol.',
             shortNote: 'Requires UtilityCraft. Adds deeper resource processing and factory automation.',
@@ -62,6 +67,7 @@ window.ASTRAL_UC = {
         },
         {
             id: 'utility-quest-book',
+            type: 'addon',
             title: 'Utility Questbook',
             desc: '803 quests across 19 chapters that guide you through UtilityCraft and its companion addons.',
             shortNote: 'An unofficial quest book, from vanilla basics to endgame machines.',
@@ -74,6 +80,7 @@ window.ASTRAL_UC = {
         },
         {
             id: 'project-bee',
+            type: 'addon',
             title: 'Project Bee',
             desc: 'Automated bee production with hives, honey resources and centrifuge processing.',
             shortNote: 'Requires UtilityCraft. Manage hives and automate honey resources.',
