@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/og-image.jpg" alt="ASTRAL Studio: Beyond imagination, into creation." width="720">
+  <img src="images/Title.webp" alt="ASTRAL Studio: Beyond imagination, into creation." width="720">
 </p>
 
 # ASTRAL Studio
